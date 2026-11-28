@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Gallery placeholder">
+  <rect width="800" height="600" fill="#f0fdfa"/>
+  <rect x="120" y="120" width="560" height="360" rx="20" fill="#ffffff" stroke="#99f6e4" stroke-width="3"/>
+  <circle cx="280" cy="260" r="44" fill="#ccfbf1"/>
+  <path d="M180 420l110-100 90 80 70-60 110 90H180z" fill="#5eead4"/>
+</svg>

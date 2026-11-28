@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Diagnostic test placeholder">
+  <rect width="600" height="600" fill="#eff6ff"/>
+  <rect x="230" y="150" width="140" height="300" rx="24" fill="#ffffff" stroke="#bfdbfe" stroke-width="4"/>
+  <rect x="250" y="190" width="100" height="60" rx="12" fill="#dbeafe"/>
+  <circle cx="300" cy="360" r="36" fill="#2563eb"/>
+  <path d="M300 338v44m-22-22h44" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+</svg>
