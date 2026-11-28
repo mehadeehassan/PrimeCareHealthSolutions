@@ -79,7 +79,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             key={item.href}
             href={item.href}
             onClick={onClick}
-            className={`relative flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${active ? "bg-[#1b625a] text-white before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-teal-200" : "text-teal-100/65 hover:bg-white/[.07] hover:text-white"}`}
+            className={`relative flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${active ? "bg-[#0e4b9f] text-white before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-teal-bright" : "text-white/70 hover:bg-white/[.08] hover:text-white"}`}
             aria-current={active ? "page" : undefined}
           >
             <Icon className="size-4 shrink-0" />
@@ -96,12 +96,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#f5f7f5]">
-      <aside className="hidden w-[232px] shrink-0 border-r border-[#24544f] bg-[#103d39] text-white lg:block">
+    <div className="flex min-h-screen bg-[#f3f6fb]">
+      <aside className="hidden w-[232px] shrink-0 border-r border-[#17417e] bg-[#082f68] text-white lg:block">
         <div className="flex h-16 items-center border-b border-white/10 px-4">
-          <div className="rounded-lg bg-white px-2.5 py-1.5"><SmartImage src="/images/logo.svg" alt={t("nav.adminPanel")} width={240} height={56} className="h-7 w-auto" style={{ width: "auto" }} /></div>
+          <div className="rounded-lg bg-white px-2.5 py-1.5"><SmartImage src="/PNG/1-01.png" alt={t("nav.adminPanel")} width={450} height={143} className="h-8 w-auto max-w-full object-contain" fallback="/PNG/1-01.png" /></div>
         </div>
-        <div className="px-3 py-4"><p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-teal-100/40">PrimeCare</p>{renderNav()}</div>
+        <div className="px-3 py-4"><p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-white/45">PrimeCare</p>{renderNav()}</div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -111,12 +111,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <Button variant="outline" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label={t("nav.openMenu")}>
                 <Menu className="size-5" />
               </Button>
-              <SheetContent side="left" className="w-[232px] overflow-y-auto border-[#24544f] bg-[#103d39] p-0 text-white">
+              <SheetContent side="left" className="w-[232px] overflow-y-auto border-[#17417e] bg-[#082f68] p-0 text-white">
                 <SheetTitle className="sr-only">{t("nav.menu")}</SheetTitle>
                 <div className="flex h-16 items-center border-b border-white/10 pl-5 pr-12">
-                  <div className="rounded-lg bg-white px-2.5 py-1.5"><SmartImage src="/images/logo.svg" alt={t("nav.adminPanel")} width={240} height={56} className="h-7 w-auto max-w-full object-contain" /></div>
+                  <div className="rounded-lg bg-white px-2.5 py-1.5"><SmartImage src="/PNG/1-01.png" alt={t("nav.adminPanel")} width={450} height={143} className="h-8 w-auto max-w-full object-contain" fallback="/PNG/1-01.png" /></div>
                 </div>
-                <div className="px-3 py-4"><p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-teal-100/40">PrimeCare</p>{renderNav(() => setOpen(false))}</div>
+                <div className="px-3 py-4"><p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-white/45">PrimeCare</p>{renderNav(() => setOpen(false))}</div>
               </SheetContent>
             </Sheet>
             <span className="hidden text-sm font-semibold min-[380px]:inline lg:hidden">{t("nav.adminPanel")}</span>
@@ -130,7 +130,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="gap-2 rounded-full pl-2 pr-3 hover:bg-[#f1f6f4]" aria-label={t("nav.profile")}>
-                  <span className="flex size-9 items-center justify-center rounded-full bg-[var(--brand-mint)] text-xs font-bold text-primary ring-1 ring-teal-900/10">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-[var(--brand-mint)] text-xs font-bold text-primary ring-1 ring-primary/15">
                     {(user?.name || user?.email || "?").slice(0, 1).toUpperCase()}
                   </span>
                   <span className="hidden max-w-[140px] truncate text-sm sm:inline">{user?.name || user?.email}</span>

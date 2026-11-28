@@ -579,7 +579,7 @@ export default function AdminHomepagePage() {
                           ) : null}
                         </div>
                         <details className="ml-8 mt-2 text-xs">
-                          <summary className="w-fit cursor-pointer font-medium text-teal-800">
+                          <summary className="w-fit cursor-pointer font-medium text-teal-deep">
                             {t('editSlideDescription')}
                           </summary>
                           <p className="mt-1 text-muted-foreground">{t('slideDescriptionHint')}</p>

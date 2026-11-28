@@ -102,8 +102,8 @@ export default async function DoctorsPage({
           <form method="get" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))_auto]">
             <label className="relative block sm:col-span-2 lg:col-span-1">
               <span className="sr-only">{t("searchPlaceholder")}</span>
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-teal-mid" aria-hidden="true" />
-              <Input type="search" name="search" defaultValue={search} placeholder={t("searchPlaceholder")} aria-label={t("searchPlaceholder")} className="h-11 rounded-control border-line-strong bg-white pl-9 shadow-none focus-visible:ring-2 focus-visible:ring-teal-mid/20" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-teal-mid" aria-hidden="true" />
+              <Input type="search" name="search" defaultValue={search} placeholder={t("searchPlaceholder")} aria-label={t("searchPlaceholder")} className="h-11 rounded-control border-line-strong bg-white pl-10 shadow-none focus-visible:ring-2 focus-visible:ring-teal-mid/20" />
             </label>
             <input type="hidden" name="page" value="1" />
             <select name="specialization" defaultValue={specialization} aria-label={t("allSpecialties")} className={SELECT_CLASS}>

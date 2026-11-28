@@ -49,9 +49,6 @@ export async function generateMetadata({
       template: `%s | ${t("siteName")}`,
     },
     description: t("description"),
-    icons: {
-      icon: "/favicon.ico",
-    },
   };
 }
 

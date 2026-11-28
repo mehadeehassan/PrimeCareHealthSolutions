@@ -58,6 +58,10 @@ export function SiteHeader({
 
   const bookingHref = homepage?.hero?.ctaLink || "/contact";
   const bookingLabel = pickLocalized(homepage?.hero?.ctaLabel, locale) || t("bookNow");
+  const logoSrc =
+    settings?.logo?.url && settings.logo.url !== "/images/logo.svg"
+      ? settings.logo.url
+      : "/PNG/1-01.png";
 
   return (
     <header
@@ -73,13 +77,13 @@ export function SiteHeader({
           className="flex min-w-0 shrink items-center overflow-hidden rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <SmartImage
-            src={settings?.logo?.url || "/images/logo.svg"}
+            src={logoSrc}
             alt={settings?.centerName || tCommon("appName")}
-            width={240}
-            height={56}
+            width={450}
+            height={143}
             loading="eager"
-            className="h-8 w-auto max-w-[165px] object-contain object-left sm:h-9 sm:max-w-[210px] lg:h-10 lg:max-w-[240px]"
-            fallback="/images/logo.svg"
+            className="h-9 w-auto max-w-[165px] object-contain object-left sm:h-10 sm:max-w-[205px] lg:h-11 lg:max-w-[235px]"
+            fallback="/PNG/1-01.png"
           />
         </Link>
 
@@ -140,7 +144,7 @@ export function SiteHeader({
             <Link
               href={bookingHref}
               aria-label={bookingLabel}
-              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-b from-[#14776c] to-[#0d5850] px-3.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/.18),0_4px_12px_-4px_rgb(15_95_86/.45)] transition hover:from-[#0f645a] hover:to-[#073b37] active:scale-[0.98]"
+              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-b from-[#1659b5] to-[#0e4b9f] px-3.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/.18),0_4px_12px_-4px_rgb(14_75_159/.45)] transition hover:from-[#0e4b9f] hover:to-[#082f68] active:scale-[0.98]"
             >
               <CalendarPlus className="size-3.5 shrink-0" aria-hidden="true" />
               <span className="hidden min-[340px]:inline">{t("bookShort")}</span>
@@ -177,12 +181,12 @@ export function SiteHeader({
               {/* Drawer header */}
               <div className="flex h-16 shrink-0 items-center border-b border-line bg-warm/60 pl-5 pr-14">
                 <SmartImage
-                  src={settings?.logo?.url || "/images/logo.svg"}
+                  src={logoSrc}
                   alt={settings?.centerName || tCommon("appName")}
-                  width={240}
-                  height={56}
-                  className="h-8 w-auto max-w-full object-contain object-left"
-                  fallback="/images/logo.svg"
+                  width={450}
+                  height={143}
+                  className="h-9 w-auto max-w-full object-contain object-left"
+                  fallback="/PNG/1-01.png"
                 />
               </div>
 

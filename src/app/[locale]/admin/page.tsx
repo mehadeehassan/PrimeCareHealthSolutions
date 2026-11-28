@@ -39,7 +39,7 @@ function StatCard({ label, value, icon: Icon, hint }: StatCardProps) {
     <article className="min-w-0 border-b border-r border-[var(--line)] bg-white px-3 py-4 sm:px-4">
       <div className="flex items-center justify-between gap-2">
         <p className="min-w-0 text-[10px] font-semibold uppercase tracking-[.08em] text-slate-500">{label}</p>
-        <Icon aria-hidden="true" className="size-4 shrink-0 text-teal-700" />
+        <Icon aria-hidden="true" className="size-4 shrink-0 text-teal-deep" />
       </div>
       <div className="mt-2 text-[1.75rem] font-semibold leading-none tracking-[-.055em] text-[var(--ink)]"><AnimatedNumber value={value} /></div>
       {hint ? <p className="mt-2 break-words text-[11px] leading-4 text-slate-500">{hint}</p> : null}
@@ -155,7 +155,7 @@ export default function AdminDashboardPage() {
         <Card className="border-[var(--line)] bg-white shadow-[0_8px_30px_-26px_rgba(20,43,69,.35)] lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-base font-semibold tracking-[-.02em] text-[var(--ink)]">
-              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-teal-50 text-teal-800">
+              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-mint text-teal-deep">
                 <Activity className="size-4" />
               </span>{' '}
               {t('recentActivity')}
@@ -198,7 +198,7 @@ export default function AdminDashboardPage() {
       <Card className="border-[var(--line)] bg-white shadow-[0_8px_30px_-26px_rgba(20,43,69,.35)]">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-base font-semibold tracking-[-.02em] text-[var(--ink)]">
-            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-mint text-teal-deep">
               <CheckCircle2 className="size-4" />
             </span>{' '}
             {t('recentMessages')}

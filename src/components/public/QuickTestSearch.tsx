@@ -42,13 +42,13 @@ export async function QuickTestSearch({
             {tTests("searchPlaceholder")}
           </label>
           <div className="relative">
-            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-teal-mid" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-teal-mid" />
             <input
               id="quick-test-search"
               name="search"
               type="search"
               placeholder={tTests("searchPlaceholder")}
-              className={`${control} pl-9`}
+              className={`${control} pl-10`}
             />
           </div>
         </div>

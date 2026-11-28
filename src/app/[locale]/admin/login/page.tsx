@@ -78,12 +78,12 @@ export default function LoginPage() {
         <div className="relative z-10">
           <div className="inline-flex rounded-2xl bg-white px-3.5 py-2.5 shadow-lg shadow-emerald-950/10">
             <SmartImage
-              src="/images/logo.svg"
+              src="/PNG/1-01.png"
               alt={tCommon('appName')}
-              width={240}
-              height={56}
-              className="h-9 w-auto"
-              style={{ width: 'auto' }}
+              width={450}
+              height={143}
+              className="h-10 w-auto object-contain"
+              fallback="/PNG/1-01.png"
             />
           </div>
         </div>
@@ -131,20 +131,20 @@ export default function LoginPage() {
         <div className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10 lg:flex-none lg:py-0">
           <div className="mb-7 flex items-center justify-between lg:hidden">
             <SmartImage
-              src="/images/logo.svg"
+              src="/PNG/1-01.png"
               alt={tCommon('appName')}
-              width={240}
-              height={56}
-              className="h-8 w-auto max-w-[min(58vw,24rem)] object-contain sm:h-9"
-              style={{ width: 'auto' }}
+              width={450}
+              height={143}
+              className="h-9 w-auto max-w-[min(58vw,14rem)] object-contain"
+              fallback="/PNG/1-01.png"
             />
-            <span className="inline-flex size-10 items-center justify-center rounded-2xl border border-teal-100 bg-white text-primary shadow-sm">
+            <span className="inline-flex size-10 items-center justify-center rounded-2xl border border-line bg-white text-primary shadow-sm">
               <ShieldCheck className="size-5" />
             </span>
           </div>
-          <Card className="w-full rounded-[1.75rem] border-white/90 bg-white/95 py-2 shadow-[0_30px_80px_-42px_rgba(15,78,74,.24)] ring-1 ring-teal-950/5 backdrop-blur-xl">
+          <Card className="w-full rounded-[1.75rem] border-white/90 bg-white/95 py-2 shadow-[0_30px_80px_-42px_rgba(14,75,159,.24)] ring-1 ring-primary/5 backdrop-blur-xl">
             <CardHeader className="gap-3 px-6 pb-5 pt-7 sm:px-9 sm:pt-9">
-              <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-[var(--brand-mint)] text-primary ring-1 ring-teal-900/4">
+              <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-[var(--brand-mint)] text-primary ring-1 ring-primary/5">
                 <ShieldCheck className="size-6" />
               </span>
               <div className="space-y-1.5">

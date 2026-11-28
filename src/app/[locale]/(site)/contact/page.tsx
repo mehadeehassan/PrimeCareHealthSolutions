@@ -53,7 +53,7 @@ export default async function ContactPage({ params, searchParams }: { params: Pr
           </section>
 
           <aside className="order-1 space-y-7 lg:order-2">
-            <section className="border-t border-[#cadbd4] pt-4">
+            <section className="border-t border-line-strong pt-4">
               <h2 className="mb-4 text-base font-semibold tracking-tight text-ink">{t("address")}</h2>
               <ul className="space-y-3 text-sm leading-6 text-ink-soft">
                 {address ? <li className="flex items-start gap-3"><MapPin className="mt-1 size-4 shrink-0 text-teal-deep" /><span>{address}</span></li> : null}
@@ -64,7 +64,7 @@ export default async function ContactPage({ params, searchParams }: { params: Pr
               </ul>
             </section>
 
-            <section className="border-t border-[#cadbd4] pt-4">
+            <section className="border-t border-line-strong pt-4">
               <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight text-ink"><Clock className="size-4 text-teal-deep" />{t("openingHours")}</h2>
               <p className="mb-3 mt-1 text-xs text-ink-mute">{tFooter("bangladeshTime")}</p>
               {(settings?.openingHours ?? []).length ? (
@@ -80,7 +80,7 @@ export default async function ContactPage({ params, searchParams }: { params: Pr
             </section>
 
             {mapEmbed ? (
-              <section className="overflow-hidden border-t border-[#cadbd4] pt-4">
+              <section className="overflow-hidden border-t border-line-strong pt-4">
                 <div className="aspect-[16/9] w-full overflow-hidden rounded-card border border-line"><iframe title={t("map")} src={mapEmbed} className="h-full w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
                 {settings?.mapLink ? <a href={settings.mapLink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between rounded-card border border-line px-4 py-3 text-sm font-semibold text-primary transition hover:bg-mint"><span>{t("openMap")}</span><ArrowUpRight className="size-4" /></a> : null}
               </section>

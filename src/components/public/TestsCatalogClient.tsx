@@ -635,7 +635,7 @@ export function TestsCatalogClient({
       {showPopularSpotlight ? (
         <section
           aria-label={t("popularTests")}
-          className="mb-10 rounded-2xl border border-teal-mid/15 bg-gradient-to-br from-[#f3faf7] via-white to-[#faf8f4] p-5 sm:p-6"
+          className="mb-10 rounded-2xl border border-teal-mid/20 bg-gradient-to-br from-[#f1f8fb] via-white to-[#f6f8fc] p-5 sm:p-6"
         >
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>

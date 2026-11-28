@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-b from-[#14776c] to-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/.18),0_4px_12px_-4px_rgb(15_95_86/.4)] hover:from-primary hover:to-primary-hover hover:-translate-y-px hover:shadow-[0_8px_18px_-6px_rgb(7_59_55/.42)]",
+          "bg-gradient-to-b from-[#1659b5] to-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/.18),0_4px_12px_-4px_rgb(14_75_159/.42)] hover:from-primary hover:to-primary-hover hover:-translate-y-px hover:shadow-[0_8px_18px_-6px_rgb(8_47_104/.46)]",
         outline:
-          "border-line-strong bg-background text-foreground shadow-[0_1px_2px_rgb(7_59_55/.05)] hover:border-teal-mid/45 hover:bg-mint hover:text-teal-dark hover:-translate-y-px aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "border-line-strong bg-background text-foreground shadow-[0_1px_2px_rgb(8_47_104/.05)] hover:border-teal-mid/50 hover:bg-mint hover:text-teal-dark hover:-translate-y-px aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         secondary:
           "border-teal-mid/15 bg-secondary text-secondary-foreground hover:border-teal-mid/30 hover:bg-mint-deep hover:text-teal-dark hover:-translate-y-px aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:

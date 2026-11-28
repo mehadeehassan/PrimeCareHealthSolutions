@@ -108,7 +108,7 @@ export function HeroSection({
         className="absolute inset-0 -z-10 opacity-70"
         style={{
           background:
-            "radial-gradient(110% 80% at 8% 12%, rgb(19 122 109 / .55), transparent 55%)",
+            "radial-gradient(110% 80% at 8% 12%, rgb(0 169 154 / .42), transparent 55%)",
         }}
       />
       <span

@@ -38,7 +38,7 @@ export function PageHeader({
   const TONE = {
     shell: "bg-white border-b border-line",
     warm: "bg-warm border-b border-line",
-    mint: "bg-[#f3faf7] border-b border-line",
+    mint: "bg-[#f1f8fb] border-b border-line",
   } as const;
 
   const centered = align === "center";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { pickLocalized } from "@/lib/localized";
 import type { Faq, Locale } from "@/lib/types";
@@ -13,6 +13,7 @@ import type { Faq, Locale } from "@/lib/types";
  */
 export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
   const t = useTranslations("faq");
+  const tCommon = useTranslations("common");
   const locale = useLocale() as Locale;
   const [search, setSearch] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -32,15 +33,28 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
           {t("searchPlaceholder")}
         </label>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-teal-mid" aria-hidden="true" />
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-teal-mid"
+            aria-hidden="true"
+          />
           <input
             id="faq-search"
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="field pl-9"
+            className="h-11 w-full rounded-xl border border-line-strong bg-white pl-10 pr-9 text-sm text-ink outline-none transition placeholder:text-ink-mute focus:border-teal-mid focus:ring-2 focus:ring-teal-mid/20"
           />
+          {search ? (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label={tCommon("clear")}
+              className="absolute right-2.5 top-1/2 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-ink-mute transition hover:bg-mint hover:text-teal-deep"
+            >
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
         <p className="tnum mt-2.5 text-[11px] text-ink-mute">
           {filtered.length} / {faqs.length}

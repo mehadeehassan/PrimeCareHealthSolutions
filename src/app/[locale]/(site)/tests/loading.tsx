@@ -8,7 +8,7 @@ export default function TestsLoading() {
   const t = useTranslations("common");
   return (
     <div aria-busy="true" aria-label={t("loading")}>
-      <div className="border-b border-line bg-[#f3faf7] py-10 sm:py-14">
+      <div className="border-b border-line bg-[#f1f8fb] py-10 sm:py-14">
         <Container>
           <Skeleton className="mb-4 h-4 w-36" />
           <Skeleton className="h-10 w-64" />

@@ -58,7 +58,7 @@ export function ImageUpload({
           <div className="flex flex-wrap gap-2">
             <label className="inline-flex">
               <input type="file" accept="image/*" className="sr-only" onChange={handleFile} />
-              <span className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-input bg-white px-3 text-xs font-semibold transition hover:border-primary/30 hover:bg-teal-50">
+              <span className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-input bg-white px-3 text-xs font-semibold transition hover:border-primary/30 hover:bg-mint">
                 <ImagePlus className="size-3.5" /> {uploading ? tCommon("uploading") : t("actions.upload")}
               </span>
             </label>
