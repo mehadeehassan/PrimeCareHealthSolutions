@@ -33,7 +33,11 @@ export function ImageUpload({
     setUploading(true);
     try {
       const result = await uploadImage(file, folder);
-      onChange({ url: result.url, publicId: result.publicId });
+      if (!result?.url) {
+        toast.error(t("form.uploadError"));
+        return;
+      }
+      onChange({ url: result.url, publicId: result.publicId ?? "" });
       toast.success(t("form.uploadSuccess"));
     } catch (error) {
       toast.error(errorMessage(error) || t("form.uploadError"));

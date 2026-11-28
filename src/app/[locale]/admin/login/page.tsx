@@ -61,22 +61,22 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen bg-[#f5f8f7] lg:grid-cols-[minmax(0,1.05fr)_minmax(480px,.95fr)]">
-      <aside className="relative hidden min-h-screen overflow-hidden bg-[linear-gradient(145deg,var(--brand-teal-mid)_0%,var(--brand-teal-dark)_58%,#103d39_100%)] p-10 text-white lg:flex lg:flex-col lg:justify-between lg:p-14 xl:p-16">
+    <div className="grid min-h-screen bg-[#f3f6fb] lg:grid-cols-[minmax(0,1.05fr)_minmax(480px,.95fr)]">
+      <aside className="relative hidden min-h-screen overflow-hidden bg-[linear-gradient(145deg,#00a99a_0%,#0e4b9f_54%,#082f68_100%)] p-10 text-white lg:flex lg:flex-col lg:justify-between lg:p-14 xl:p-16">
         <div
           aria-hidden="true"
-          className="absolute -right-44 -top-40 size-152 rounded-full border border-white/8"
+          className="absolute -right-44 -top-40 size-152 rounded-full border border-white/10"
         />
         <div
           aria-hidden="true"
-          className="absolute -right-24 -top-20 size-108 rounded-full border border-white/8"
+          className="absolute -right-24 -top-20 size-108 rounded-full border border-white/10"
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-48 -left-36 size-136 rounded-full bg-teal-300/8 blur-3xl"
+          className="absolute -bottom-48 -left-36 size-136 rounded-full bg-teal-bright/15 blur-3xl"
         />
         <div className="relative z-10">
-          <div className="inline-flex rounded-2xl bg-white px-3.5 py-2.5 shadow-lg shadow-emerald-950/10">
+          <div className="inline-flex rounded-2xl bg-white px-3.5 py-2.5 shadow-lg shadow-blue-950/15">
             <SmartImage
               src="/PNG/1-01.png"
               alt={tCommon('appName')}
@@ -88,34 +88,34 @@ export default function LoginPage() {
           </div>
         </div>
         <div className="relative z-10 max-w-xl pb-8 xl:pb-14">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3.5 py-2 text-xs font-semibold tracking-wide text-teal-50 shadow-sm backdrop-blur-sm">
-            <ShieldCheck className="size-4 text-teal-200" />
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold tracking-wide text-white shadow-sm backdrop-blur-sm">
+            <ShieldCheck className="size-4 text-teal-bright" />
             {t('secureAccess')}
           </span>
           <p className="max-w-lg text-5xl font-semibold leading-[1.07] tracking-[-.055em] xl:text-6xl">
             {t('loginTitle')}
           </p>
-          <p className="mt-5 max-w-md text-base leading-7 text-teal-50/75">{t('loginSubtitle')}</p>
-          <div className="mt-10 flex max-w-md items-start gap-3.5 rounded-2xl border border-white/10 bg-black/8 p-4 backdrop-blur-sm">
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-teal-300/15 text-teal-100">
+          <p className="mt-5 max-w-md text-base leading-7 text-white/80">{t('loginSubtitle')}</p>
+          <div className="mt-10 flex max-w-md items-start gap-3.5 rounded-2xl border border-white/12 bg-black/10 p-4 backdrop-blur-sm">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/12 text-teal-bright">
               <LockKeyhole className="size-5" />
             </span>
             <div>
               <p className="text-sm font-semibold text-white">{t('secureAccess')}</p>
-              <p className="mt-1 text-xs leading-5 text-teal-50/65">
+              <p className="mt-1 text-xs leading-5 text-white/70">
                 {t('secureAccessDescription')}
               </p>
             </div>
           </div>
         </div>
-        <p className="relative z-10 text-xs text-teal-100/45">
+        <p className="relative z-10 text-xs text-white/50">
           © {new Date().getFullYear()} PrimeCare Health Solutions
         </p>
       </aside>
-      <main className="relative flex min-h-screen flex-col overflow-hidden bg-[radial-gradient(ellipse_at_80%_0%,rgba(20,184,166,.09),transparent_38%),linear-gradient(180deg,#fbfdfc_0%,#f3f7f6_100%)] px-4 py-5 sm:px-8 lg:justify-center lg:px-12 xl:px-16">
+      <main className="relative flex min-h-screen flex-col overflow-hidden bg-[radial-gradient(ellipse_at_80%_0%,rgba(0,169,154,.08),transparent_38%),linear-gradient(180deg,#fcfdff_0%,#f3f6fb_100%)] px-4 py-5 sm:px-8 lg:justify-center lg:px-12 xl:px-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-40 -right-28 hidden size-120 rounded-full border border-teal-900/4 lg:block"
+          className="pointer-events-none absolute -bottom-40 -right-28 hidden size-120 rounded-full border border-primary/5 lg:block"
         />
         <div className="relative z-10 mx-auto flex w-full max-w-md items-center justify-between lg:absolute lg:right-8 lg:top-7 lg:mx-0 lg:w-auto xl:right-12">
           <Button
