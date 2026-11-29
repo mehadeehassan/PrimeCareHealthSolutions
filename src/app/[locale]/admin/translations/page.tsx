@@ -114,7 +114,7 @@ export default function AdminTranslationsPage() {
                 onChange={(event) => setDrafts((current) => ({ ...current, [locale]: event.target.value }))}
                 disabled={!canUpdate || saving}
                 spellCheck={false}
-                className="min-h-[32rem] resize-y font-mono text-xs leading-5"
+                className="min-h-128 resize-y font-mono text-xs leading-5"
               />
             </CardContent>
           </Card>

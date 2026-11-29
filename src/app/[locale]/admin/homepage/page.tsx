@@ -495,7 +495,7 @@ export default function AdminHomepagePage() {
               </p>
             </div>
             <div>
-              <p className="mb-2 text-xs font-semibold text-[var(--brand-teal-dark)]">{t('heroSlideOrder')}</p>
+              <p className="mb-2 text-xs font-semibold text-teal-dark">{t('heroSlideOrder')}</p>
               {heroSlides.length ? (
                 <ol className="space-y-2">
                   {heroSlides.map((slide, index) => {
@@ -518,14 +518,14 @@ export default function AdminHomepagePage() {
                             />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-semibold text-[var(--ink)]">
+                            <span className="block truncate text-sm font-semibold text-ink">
                               {name}
                             </span>
                             <span className="block truncate text-xs text-muted-foreground">
                               {pickLocalized(doctor.designation, locale)}
                             </span>
                           </span>
-                          <label className="flex items-center gap-2 text-xs font-medium text-[var(--brand-teal-dark)]">
+                          <label className="flex items-center gap-2 text-xs font-medium text-teal-dark">
                             <Checkbox
                               checked={slide.enabled}
                               disabled={!canUpdate}
