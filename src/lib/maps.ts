@@ -7,19 +7,17 @@ export function getMapEmbedUrl(mapLink?: string | null, address?: string | null)
       const url = new URL(value);
       const host = url.hostname.toLowerCase();
       const isGoogleMaps =
-        host === "maps.google.com" ||
-        host === "google.com" ||
-        host.endsWith(".google.com");
+        host === 'maps.google.com' || host === 'google.com' || host.endsWith('.google.com');
 
-      if (isGoogleMaps && url.pathname.startsWith("/maps")) {
-        if (url.pathname.startsWith("/maps/embed") || url.searchParams.get("output") === "embed") {
+      if (isGoogleMaps && url.pathname.startsWith('/maps')) {
+        if (url.pathname.startsWith('/maps/embed') || url.searchParams.get('output') === 'embed') {
           return url.toString();
         }
 
         const query =
-          url.searchParams.get("query") ||
-          url.searchParams.get("q") ||
-          url.searchParams.get("destination");
+          url.searchParams.get('query') ||
+          url.searchParams.get('q') ||
+          url.searchParams.get('destination');
         if (query) {
           return `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
         }
@@ -30,7 +28,5 @@ export function getMapEmbedUrl(mapLink?: string | null, address?: string | null)
   }
 
   const place = address?.trim();
-  return place
-    ? `https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`
-    : "";
+  return place ? `https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed` : '';
 }

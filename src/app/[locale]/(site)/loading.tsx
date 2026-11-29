@@ -1,5 +1,5 @@
-import { Container, Section } from "@/components/shared/Container";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Container, Section } from '@/components/shared/Container';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function PublicSiteLoading() {
   return (

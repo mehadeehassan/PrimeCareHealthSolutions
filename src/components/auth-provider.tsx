@@ -1,5 +1,9 @@
-"use client";
+'use client';
 
+import { API_URL, adminGet, getStoredToken, setStoredToken } from '@/lib/api';
+import { permissionsForRole } from '@/lib/permissions';
+import type { MeResponse, Role, SessionUser } from '@/lib/types';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   createContext,
   useCallback,
@@ -8,11 +12,7 @@ import {
   useMemo,
   useState,
   type ReactNode,
-} from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { API_URL, adminGet, getStoredToken, setStoredToken } from "@/lib/api";
-import { permissionsForRole } from "@/lib/permissions";
-import type { MeResponse, Role, SessionUser } from "@/lib/types";
+} from 'react';
 
 interface AuthContextValue {
   user: SessionUser | null;
@@ -23,12 +23,14 @@ interface AuthContextValue {
   refresh: () => Promise<SessionUser | null>;
 }
 
+const AUTH_REQUEST_TIMEOUT_MS = 12_000;
+
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 async function resolvePermissions(user: SessionUser): Promise<string[]> {
-  if (user.role === "super_admin") return ["*"];
+  if (user.role === 'super_admin') return ['*'];
   try {
-    const response = await adminGet<Role[]>("/api/v1/admin/roles");
+    const response = await adminGet<Role[]>('/api/v1/admin/roles');
     const role = response.data.find((item) => item.name === user.role);
     if (role) return role.permissions;
   } catch {
@@ -52,9 +54,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async (): Promise<SessionUser | null> => {
     try {
-      const response = await adminGet<MeResponse>("/api/v1/admin/me");
+      const response = await adminGet<MeResponse>('/api/v1/admin/me');
       setUser(response.data.user);
-      setPermissions(response.data.permissions ?? await resolvePermissions(response.data.user));
+      setPermissions(response.data.permissions ?? (await resolvePermissions(response.data.user)));
       return response.data.user;
     } catch {
       clearSession();
@@ -67,41 +69,52 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void refresh(); // eslint-disable-line react-hooks/set-state-in-effect
     const onUnauthorized = () => clearSession();
-    window.addEventListener("primecare:unauthorized", onUnauthorized);
-    return () =>
-      window.removeEventListener("primecare:unauthorized", onUnauthorized);
+    window.addEventListener('primecare:unauthorized', onUnauthorized);
+    return () => window.removeEventListener('primecare:unauthorized', onUnauthorized);
   }, [refresh, clearSession]);
 
   const login = useCallback(
     async (email: string, password: string) => {
-      const response = await fetch(`${API_URL}/api/auth/sign-in/email`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ email, password }),
-      });
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), AUTH_REQUEST_TIMEOUT_MS);
+      let response: Response;
+      let data: { token?: string; message?: string } | null;
+      try {
+        response = await fetch(`${API_URL}/api/auth/sign-in/email`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password }),
+          signal: controller.signal,
+        });
 
-      const data = (await response.json().catch(() => null)) as
-        | { token?: string; message?: string }
-        | null;
+        data = (await response.json().catch(() => null)) as {
+          token?: string;
+          message?: string;
+        } | null;
+      } catch {
+        if (controller.signal.aborted) {
+          throw new Error('Sign-in timed out. Check your connection and try again.');
+        }
+        throw new Error('Unable to reach the server. Check your connection and try again.');
+      } finally {
+        clearTimeout(timeout);
+      }
 
       if (!response.ok) {
         throw new Error(
-          data?.message ||
-            "Sign-in failed. Check your email and password and try again.",
+          data?.message || 'Sign-in failed. Check your email and password and try again.',
         );
       }
 
-      const headerToken = response.headers.get("set-auth-token");
+      const headerToken = response.headers.get('set-auth-token');
       const token = data?.token || headerToken;
       if (token) setStoredToken(token);
 
       const current = await refresh();
       if (!current) {
         clearSession();
-        throw new Error(
-          "Your account signed in but is not allowed to use the admin panel.",
-        );
+        throw new Error('Your account signed in but is not allowed to use the admin panel.');
       }
       return current;
     },
@@ -111,11 +124,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     try {
       await fetch(`${API_URL}/api/v1/admin/logout`, {
-        method: "POST",
-        credentials: "include",
-        headers: getStoredToken()
-          ? { Authorization: `Bearer ${getStoredToken()}` }
-          : undefined,
+        method: 'POST',
+        credentials: 'include',
+        headers: getStoredToken() ? { Authorization: `Bearer ${getStoredToken()}` } : undefined,
       });
     } catch {
       // The local session is cleared even if the server is unreachable.
@@ -134,6 +145,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth(): AuthContextValue {
   const context = useContext(AuthContext);
-  if (!context) throw new Error("useAuth must be used inside AuthProvider");
+  if (!context) throw new Error('useAuth must be used inside AuthProvider');
   return context;
 }

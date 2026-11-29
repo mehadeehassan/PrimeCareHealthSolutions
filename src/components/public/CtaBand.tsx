@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
-import { Link } from "@/i18n/navigation";
-import { ArrowUpRight } from "lucide-react";
-import { Container, Section } from "@/components/shared/Container";
+import { Container, Section } from '@/components/shared/Container';
+import { Link } from '@/i18n/navigation';
+import { ArrowUpRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 /**
  * Closing appointment band. Deep-teal full-width editorial block with a
@@ -14,7 +14,7 @@ export function CtaBand({
   title,
   text,
   primaryLabel,
-  primaryHref = "/contact",
+  primaryHref = '/contact',
   primaryExternal,
   secondary,
   children,
@@ -33,7 +33,7 @@ export function CtaBand({
   className?: string;
 }) {
   const primaryClass =
-    "inline-flex min-h-12 items-center gap-2 rounded-control bg-white px-6 text-sm font-semibold text-teal-dark transition-colors hover:bg-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-dark";
+    'inline-flex min-h-12 items-center gap-2 rounded-control bg-white px-6 text-sm font-semibold text-teal-dark transition-colors hover:bg-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-dark';
 
   return (
     <Section id={id} tone="dark" className={className}>

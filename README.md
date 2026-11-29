@@ -34,7 +34,7 @@ npm run start     # Serve the production build
 
 ## Localization
 
-`next-intl` serves English (`en`) and Bangla (`bn`) on localized routes. Messages are in `messages/en.json` and `messages/bn.json`; routing is configured in `src/i18n/routing.ts`. Use the visible language switcher to retain the current page while changing locale.
+`next-intl` serves English (`en`) and Bangla (`bn`) on localized routes. The request config loads catalogs from the public backend endpoint `/api/v1/translations/:locale`; Atlas stores both catalogs in the `translations` collection. There is no local JSON runtime fallback. The Admin editor at `/admin/translations` requires the `translations.view` and `translations.update` permissions. Public catalog fetches use the shared 60-second cache tag, and successful Admin content updates request authenticated cache invalidation. Routing is configured in `src/i18n/routing.ts`.
 
 ## API and authentication
 
@@ -46,13 +46,13 @@ The admin resource editor expects JSON shaped like the backend resource and send
 
 ```text
 src/app/[locale]/(site)       Public localized routes
-src/app/[locale]/(admin)      Admin login, dashboard, and management routes
+src/app/[locale]/admin        Admin login, dashboard, and management routes
 src/components/public         Public site components
 src/components/admin          Admin shell and navigation
 src/components/ui             shadcn/ui primitives
 src/components/shared         Shared layout, status, and image components
 src/i18n                      next-intl routing and request config
 src/lib                       API client, types, permissions, formatting
-messages                      English and Bangla translations
+MongoDB Atlas                  English and Bangla translation catalogs
 ```
 # PrimeCareHealthSolutions

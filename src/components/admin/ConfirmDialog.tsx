@@ -1,7 +1,5 @@
-"use client";
+'use client';
 
-import { useState, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,7 +9,10 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { useTranslations } from 'next-intl';
+import { useState, type ReactElement } from 'react';
 
 export function ConfirmDialog({
   title,
@@ -19,7 +20,7 @@ export function ConfirmDialog({
   confirmLabel,
   cancelLabel,
   onConfirm,
-  variant = "destructive",
+  variant = 'destructive',
   trigger,
   open: controlledOpen,
   onOpenChange,
@@ -28,13 +29,13 @@ export function ConfirmDialog({
   description?: string;
   confirmLabel?: string;
   cancelLabel?: string;
-  onConfirm: () => void | Promise<void>;
-  variant?: "destructive" | "default";
-  trigger?: ReactNode;
+  onConfirm: () => void | boolean | Promise<void | boolean>;
+  variant?: 'destructive' | 'default';
+  trigger?: ReactElement;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) {
-  const t = useTranslations("admin.confirm");
+  const t = useTranslations('admin.confirm');
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
   const setOpen = (value: boolean) => {
@@ -44,19 +45,27 @@ export function ConfirmDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
-      {trigger ? <span onClick={() => setOpen(true)}>{trigger}</span> : null}
+      {trigger ? <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger> : null}
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           {description ? <AlertDialogDescription>{description}</AlertDialogDescription> : null}
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={() => setOpen(false)}>{cancelLabel ?? t("cancel")}</AlertDialogCancel>
+          <AlertDialogCancel onClick={() => setOpen(false)}>
+            {cancelLabel ?? t('cancel')}
+          </AlertDialogCancel>
           <AlertDialogAction
-            className={variant === "destructive" ? "bg-destructive text-white hover:bg-destructive/90" : ""}
-            onClick={async () => { await onConfirm(); setOpen(false); }}
+            className={
+              variant === 'destructive' ? 'bg-destructive text-white hover:bg-destructive/90' : ''
+            }
+            onClick={async (event) => {
+              event.preventDefault();
+              const confirmed = await onConfirm();
+              if (confirmed !== false) setOpen(false);
+            }}
           >
-            {confirmLabel ?? t("deleteButton")}
+            {confirmLabel ?? t('deleteButton')}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

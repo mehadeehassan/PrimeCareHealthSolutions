@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { SmartImage } from "@/components/shared/SmartImage";
-import { pickLocalized } from "@/lib/localized";
-import type { GalleryItem, Locale } from "@/lib/types";
+import { SmartImage } from '@/components/shared/SmartImage';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { pickLocalized } from '@/lib/localized';
+import type { GalleryItem, Locale } from '@/lib/types';
+import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
 
 /**
  * Asymmetric mosaic with a keyboard-navigable lightbox.
@@ -28,39 +28,41 @@ export function GalleryGrid({ items, locale }: { items: GalleryItem[]; locale: L
   if (!items.length) return null;
 
   const selected = index != null ? items[index] : null;
-  const selectedTitle = selected ? pickLocalized(selected.title, locale) : "";
-  const selectedCaption = selected ? pickLocalized(selected.caption, locale) : "";
+  const selectedTitle = selected ? pickLocalized(selected.title, locale) : '';
+  const selectedCaption = selected ? pickLocalized(selected.caption, locale) : '';
 
   return (
     <>
-      <div className="grid auto-rows-[6.5rem] grid-cols-2 gap-2 sm:auto-rows-[8.5rem] sm:grid-cols-3 sm:gap-2.5 lg:auto-rows-[9.5rem] lg:grid-cols-4">
+      <div className="grid auto-rows-26 grid-cols-2 gap-2 sm:auto-rows-34 sm:grid-cols-3 sm:gap-2.5 lg:auto-rows-38 lg:grid-cols-4">
         {items.map((item, position) => {
           const title = pickLocalized(item.title, locale);
           const caption = pickLocalized(item.caption, locale);
           const span =
-            position === 0
-              ? "col-span-2 row-span-2"
-              : position % 7 === 4
-                ? "row-span-2"
-                : "";
+            position === 0 ? 'col-span-2 row-span-2' : position % 7 === 4 ? 'row-span-2' : '';
           return (
             <figure key={item.id} className={`group relative overflow-hidden bg-mint ${span}`}>
               <SmartImage
                 src={item.image?.url}
-                alt={title || caption}
+                alt={pickLocalized(item.image?.altText, locale) || title || caption}
                 fill
-                sizes={position === 0 ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"}
-                className="object-cover transition-transform duration-[650ms] ease-out group-hover:scale-[1.05]"
+                sizes={
+                  position === 0
+                    ? '(max-width: 640px) 100vw, 50vw'
+                    : '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
+                }
+                className="object-cover transition-transform duration-650 ease-out group-hover:scale-[1.05]"
                 fallback="/images/gallery.svg"
               />
               <button
                 type="button"
                 onClick={() => setIndex(position)}
-                className="absolute inset-0 z-10 flex cursor-zoom-in items-end justify-between bg-gradient-to-t from-teal-dark/0 via-teal-dark/0 to-teal-dark/0 p-3 text-white transition-[background-color] duration-300 hover:from-teal-dark/85 hover:via-teal-dark/25 focus-visible:bg-teal-dark/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+                className="absolute inset-0 z-10 flex cursor-zoom-in items-end justify-between bg-linear-to-t from-teal-dark/0 via-teal-dark/0 to-teal-dark/0 p-3 text-white transition-[background-color] duration-300 hover:from-teal-dark/85 hover:via-teal-dark/25 focus-visible:bg-teal-dark/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                 aria-label={`${title || caption} — ${position + 1}/${items.length}`}
               >
                 <span className="pointer-events-none translate-y-1 text-left text-xs font-semibold opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                  {title || caption ? <span className="line-clamp-2 block">{title || caption}</span> : null}
+                  {title || caption ? (
+                    <span className="line-clamp-2 block">{title || caption}</span>
+                  ) : null}
                 </span>
                 <span className="pointer-events-none hidden size-8 shrink-0 items-center justify-center rounded-full bg-white/20 opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100 sm:inline-flex">
                   <ZoomIn className="size-4" aria-hidden="true" />
@@ -80,7 +82,9 @@ export function GalleryGrid({ items, locale }: { items: GalleryItem[]; locale: L
             <div className="relative h-[min(70vh,720px)] overflow-hidden rounded-xl bg-teal-deep">
               <SmartImage
                 src={selected.image?.url}
-                alt={selectedTitle || selectedCaption}
+                alt={
+                  pickLocalized(selected.image?.altText, locale) || selectedTitle || selectedCaption
+                }
                 fill
                 sizes="90vw"
                 className="object-contain"
@@ -116,7 +120,9 @@ export function GalleryGrid({ items, locale }: { items: GalleryItem[]; locale: L
           {selectedTitle || selectedCaption ? (
             <div className="px-3 pb-1 pt-2 sm:px-4">
               <p className="text-sm font-semibold">{selectedTitle}</p>
-              {selectedCaption ? <p className="mt-1 text-xs leading-5 text-white/65">{selectedCaption}</p> : null}
+              {selectedCaption ? (
+                <p className="mt-1 text-xs leading-5 text-white/65">{selectedCaption}</p>
+              ) : null}
             </div>
           ) : null}
         </DialogContent>
@@ -128,15 +134,21 @@ export function GalleryGrid({ items, locale }: { items: GalleryItem[]; locale: L
   );
 }
 
-function DialogArrowKeys({ active, onStep }: { active: boolean; onStep: (direction: -1 | 1) => void }) {
+function DialogArrowKeys({
+  active,
+  onStep,
+}: {
+  active: boolean;
+  onStep: (direction: -1 | 1) => void;
+}) {
   useEffect(() => {
     if (!active) return;
     const handler = (event: KeyboardEvent) => {
-      if (event.key === "ArrowLeft") onStep(-1);
-      if (event.key === "ArrowRight") onStep(1);
+      if (event.key === 'ArrowLeft') onStep(-1);
+      if (event.key === 'ArrowRight') onStep(1);
     };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
   }, [active, onStep]);
   return null;
 }

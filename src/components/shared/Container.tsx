@@ -1,43 +1,35 @@
-import type { ReactNode } from "react";
-import { cn } from "cn";
+import { cn } from 'cn';
+import type { ReactNode } from 'react';
 
-export function Container({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)}>
-      {children}
-    </div>
+    <div className={cn('mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8', className)}>{children}</div>
   );
 }
 
-export type SectionTone = "shell" | "warm" | "mint" | "dark";
+export type SectionTone = 'shell' | 'warm' | 'mint' | 'dark';
 
 const TONES: Record<SectionTone, string> = {
-  shell: "section-tint-shell",
-  warm: "section-tint-warm",
-  mint: "section-tint-mint",
-  dark: "section-tone-dark",
+  shell: 'section-tint-shell',
+  warm: 'section-tint-warm',
+  mint: 'section-tint-mint',
+  dark: 'section-tone-dark',
 };
 
-export type SectionRhythm = "default" | "tight" | "loose";
+export type SectionRhythm = 'default' | 'tight' | 'loose';
 
 const RHYTHMS: Record<SectionRhythm, string> = {
-  default: "editorial-section",
-  tight: "section-tight",
-  loose: "section-loose",
+  default: 'editorial-section',
+  tight: 'section-tight',
+  loose: 'section-loose',
 };
 
 export function Section({
   children,
   className,
   id,
-  tone = "shell",
-  rhythm = "default",
+  tone = 'shell',
+  rhythm = 'default',
 }: {
   children: ReactNode;
   className?: string;

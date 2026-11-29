@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
-import { cn } from "cn";
+import { cn } from 'cn';
+import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
 
 /**
  * Lightweight scroll reveal. One IntersectionObserver per instance, no
@@ -15,7 +15,7 @@ import { cn } from "cn";
  */
 export function Reveal({
   children,
-  as: Tag = "div",
+  as: Tag = 'div',
   delay = 0,
   className,
   once = true,
@@ -32,7 +32,7 @@ export function Reveal({
 
   useEffect(() => {
     const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
     setArmed(true);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -45,7 +45,7 @@ export function Reveal({
           }
         }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -54,9 +54,9 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      data-revealed={!armed || revealed ? "true" : "false"}
+      data-revealed={!armed || revealed ? 'true' : 'false'}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={cn("reveal", className)}
+      className={cn('reveal', className)}
     >
       {children}
     </Tag>

@@ -32,11 +32,12 @@ interface StatCardProps {
   value: number;
   icon: React.ComponentType<{ className?: string }>;
   hint?: string;
+  href?: string;
 }
 
-function StatCard({ label, value, icon: Icon, hint }: StatCardProps) {
-  return (
-    <article className="min-w-0 border-b border-r border-[var(--line)] bg-white px-3 py-4 sm:px-4">
+function StatCard({ label, value, icon: Icon, hint, href }: StatCardProps) {
+  const content = (
+    <article className={`min-w-0 border-b border-r border-[var(--line)] bg-white px-3 py-4 sm:px-4 ${href ? "transition-colors hover:bg-slate-50" : ""}`}>
       <div className="flex items-center justify-between gap-2">
         <p className="min-w-0 text-[10px] font-semibold uppercase tracking-[.08em] text-slate-500">{label}</p>
         <Icon aria-hidden="true" className="size-4 shrink-0 text-teal-deep" />
@@ -45,6 +46,11 @@ function StatCard({ label, value, icon: Icon, hint }: StatCardProps) {
       {hint ? <p className="mt-2 break-words text-[11px] leading-4 text-slate-500">{hint}</p> : null}
     </article>
   );
+  return href ? (
+    <Link href={href} className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      {content}
+    </Link>
+  ) : content;
 }
 
 export default function AdminDashboardPage() {
@@ -93,7 +99,19 @@ export default function AdminDashboardPage() {
           icon={Stethoscope}
           hint={`${counts.doctors.published} ${t('activeDoctors').toLowerCase()}`}
         />
-        <StatCard label={t('totalTests')} value={counts.tests} icon={FlaskConical} />
+        <StatCard
+          label={t('totalTests')}
+          value={counts.tests}
+          icon={FlaskConical}
+          href="/admin/tests"
+          hint={[
+            `${counts.testStatuses.published} ${tAdmin('status.published').toLowerCase()}`,
+            `${counts.testStatuses.draft} ${tAdmin('status.draft').toLowerCase()}`,
+            `${counts.testStatuses.archived} ${tAdmin('status.archived').toLowerCase()}`,
+            `${counts.testAvailability.available} ${tAdmin('status.active').toLowerCase()}`,
+            `${counts.testAvailability.unavailable} ${tAdmin('status.inactive').toLowerCase()}`,
+          ].join(' · ')}
+        />
         <StatCard label={t('testCategories')} value={counts.testCategories} icon={ClipboardList} />
         <StatCard label={t('services')} value={counts.services} icon={BriefcaseMedical} />
         <StatCard label={t('departments')} value={counts.departments} icon={Building2} />

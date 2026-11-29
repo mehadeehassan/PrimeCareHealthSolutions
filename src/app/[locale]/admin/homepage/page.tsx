@@ -825,7 +825,7 @@ export default function AdminHomepagePage() {
                       <ImageUpload
                         value={item.image}
                         onChange={(v) => setPackage(index, { image: v })}
-                        folder="homepage/packages"
+                        folder="packages"
                         label={t('packageImage')}
                       />
                     </div>

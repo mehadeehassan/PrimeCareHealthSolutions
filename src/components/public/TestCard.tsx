@@ -1,9 +1,9 @@
-import { Link } from "@/i18n/navigation";
-import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, Check, Clock, Droplets, Eye, FlaskConical, Plus } from "lucide-react";
-import { SmartImage } from "@/components/shared/SmartImage";
-import { formatCurrency, pickLocalized } from "@/lib/localized";
-import type { DiagnosticTest, Locale } from "@/lib/types";
+import { SmartImage } from '@/components/shared/SmartImage';
+import { Link } from '@/i18n/navigation';
+import { formatCurrency, pickLocalized } from '@/lib/localized';
+import type { DiagnosticTest, Locale } from '@/lib/types';
+import { ArrowRight, Check, Clock, Droplets, Eye, FlaskConical, Plus } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 
 /**
  * Refined diagnostic test card. Preserves compact catalogue density while
@@ -12,7 +12,7 @@ import type { DiagnosticTest, Locale } from "@/lib/types";
  */
 export function TestCard({
   test,
-  currency = "BDT",
+  currency = 'BDT',
   onQuickView,
   onToggleEstimate,
   isEstimated = false,
@@ -23,12 +23,13 @@ export function TestCard({
   onToggleEstimate?: (test: DiagnosticTest) => void;
   isEstimated?: boolean;
 }) {
-  const t = useTranslations("tests");
+  const t = useTranslations('tests');
   const locale = useLocale() as Locale;
-  const name = pickLocalized(test.name, locale, t("notFound"));
+  const name = pickLocalized(test.name, locale, t('notFound'));
   const category = pickLocalized(test.categoryIds?.[0]?.name ?? test.category?.name, locale);
   const department = pickLocalized(test.departmentId?.name, locale);
-  const hasDiscount = test.price != null && test.discountPrice != null && test.discountPrice < test.price;
+  const hasDiscount =
+    test.price != null && test.discountPrice != null && test.discountPrice < test.price;
   const displayPrice = test.price == null ? null : hasDiscount ? test.discountPrice! : test.price;
   const discountPercent =
     hasDiscount && test.price ? Math.round((1 - test.discountPrice! / test.price) * 100) : 0;
@@ -36,14 +37,14 @@ export function TestCard({
   const reporting = test.reportingTime || test.reportDeliveryTime;
   const detailHref = `/tests/${test.slug}`;
   const unavailable = test.availability === false;
-  const imageUrl = test.image?.url?.trim() ? test.image!.url : "";
+  const imageUrl = test.image?.url?.trim() ? test.image!.url : '';
 
   return (
     <article
       className={`group flex h-full min-w-0 flex-col rounded-2xl border bg-white p-4 shadow-[0_2px_12px_-6px_rgb(7_59_55/.08)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-20px_rgb(7_59_55/.24)] ${
         isEstimated
-          ? "border-teal-mid ring-1 ring-teal-mid/30"
-          : "border-line hover:border-teal-mid/45"
+          ? 'border-teal-mid ring-1 ring-teal-mid/30'
+          : 'border-line hover:border-teal-mid/45'
       }`}
     >
       {/* Category + code */}
@@ -60,10 +61,10 @@ export function TestCard({
 
         {test.fastingRequired ? (
           <span
-            title={t("fastingRequired")}
-            className="shrink-0 rounded-full bg-[var(--warning-soft)] px-2 py-0.5 text-[9.5px] font-semibold text-[var(--warning)]"
+            title={t('fastingRequired')}
+            className="shrink-0 rounded-full bg-warning-soft px-2 py-0.5 text-[9.5px] font-semibold text-warning"
           >
-            {t("fasting")}
+            {t('fasting')}
           </span>
         ) : null}
 
@@ -82,7 +83,14 @@ export function TestCard({
             aria-label={name}
             className="relative size-10 shrink-0 overflow-hidden rounded-xl border border-line bg-mint outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
           >
-            <SmartImage src={imageUrl} alt="" fill sizes="40px" className="object-cover" fallback="/images/test.svg" />
+            <SmartImage
+              src={imageUrl}
+              alt=""
+              fill
+              sizes="40px"
+              className="object-cover"
+              fallback="/images/test.svg"
+            />
           </Link>
         ) : (
           <span
@@ -95,7 +103,7 @@ export function TestCard({
         <h3 className="min-w-0 flex-1">
           <Link
             href={detailHref}
-            className="line-clamp-2 break-words text-[14.5px] font-semibold leading-[1.35] tracking-[-.015em] text-ink transition-colors hover:text-teal-deep [overflow-wrap:anywhere] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="line-clamp-2 wrap-break-word text-[14.5px] font-semibold leading-[1.35] tracking-[-.015em] text-ink transition-colors hover:text-teal-deep focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             {name}
           </Link>
@@ -105,7 +113,9 @@ export function TestCard({
       {/* Specimen & reporting metadata */}
       {specimen || reporting || (department && category) ? (
         <div className="mt-2.5 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] leading-4 text-ink-mute">
-          {department && category ? <span className="truncate font-medium text-ink-soft">{department}</span> : null}
+          {department && category ? (
+            <span className="truncate font-medium text-ink-soft">{department}</span>
+          ) : null}
           {specimen ? (
             <span className="inline-flex min-w-0 items-center gap-1">
               <Droplets className="size-3 shrink-0 text-teal-mid" aria-hidden="true" />
@@ -135,7 +145,7 @@ export function TestCard({
                     {formatCurrency(test.price!, currency, locale)}
                   </span>
                   {discountPercent > 0 ? (
-                    <span className="rounded-full bg-[var(--warning-soft)] px-1.5 py-px text-[9.5px] font-bold text-[var(--warning)]">
+                    <span className="rounded-full bg-warning-soft px-1.5 py-px text-[9.5px] font-bold text-warning">
                       -{discountPercent}%
                     </span>
                   ) : null}
@@ -143,26 +153,28 @@ export function TestCard({
               ) : null}
             </div>
           ) : (
-            <span className="text-[11.5px] font-medium leading-5 text-ink-mute">{t("contactForPrice")}</span>
+            <span className="text-[11.5px] font-medium leading-5 text-ink-mute">
+              {t('contactForPrice')}
+            </span>
           )}
 
           {onQuickView ? (
             <button
               type="button"
               onClick={() => onQuickView(test)}
-              className="link-quiet shrink-0 cursor-pointer rounded-lg px-1.5 py-1 !text-[11.5px] hover:bg-mint/70"
-              aria-label={`${t("quickView")}: ${name}`}
+              className="link-quiet shrink-0 cursor-pointer rounded-lg px-1.5 py-1 text-[11.5px]! hover:bg-mint/70"
+              aria-label={`${t('quickView')}: ${name}`}
             >
               <Eye className="size-3.5" aria-hidden="true" />
-              <span>{t("quickView")}</span>
+              <span>{t('quickView')}</span>
             </button>
           ) : (
             <Link
               href={detailHref}
-              className="link-quiet shrink-0 !text-[11.5px]"
-              aria-label={`${t("viewDetails")}: ${name}`}
+              className="link-quiet shrink-0 text-[11.5px]!"
+              aria-label={`${t('viewDetails')}: ${name}`}
             >
-              {t("viewDetails")}
+              {t('viewDetails')}
               <ArrowRight className="size-3" aria-hidden="true" />
             </Link>
           )}
@@ -170,7 +182,7 @@ export function TestCard({
 
         {unavailable ? (
           <span className="mt-2.5 flex h-9 w-full items-center justify-center rounded-xl border border-line bg-muted text-xs font-semibold text-ink-mute">
-            {t("unavailable")}
+            {t('unavailable')}
           </span>
         ) : (
           <div className="mt-2.5 flex items-center gap-2">
@@ -179,23 +191,31 @@ export function TestCard({
                 type="button"
                 onClick={() => onToggleEstimate(test)}
                 aria-pressed={isEstimated}
-                title={isEstimated ? t("removeFromEstimate") : t("addToEstimate")}
-                aria-label={isEstimated ? `${t("removeFromEstimate")}: ${name}` : `${t("addToEstimate")}: ${name}`}
+                title={isEstimated ? t('removeFromEstimate') : t('addToEstimate')}
+                aria-label={
+                  isEstimated
+                    ? `${t('removeFromEstimate')}: ${name}`
+                    : `${t('addToEstimate')}: ${name}`
+                }
                 className={`inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   isEstimated
-                    ? "border-teal-deep bg-teal-deep text-white shadow-sm"
-                    : "border-line-strong bg-warm/70 text-teal-deep hover:border-teal-mid hover:bg-mint"
+                    ? 'border-teal-deep bg-teal-deep text-white shadow-sm'
+                    : 'border-line-strong bg-warm/70 text-teal-deep hover:border-teal-mid hover:bg-mint'
                 }`}
               >
-                {isEstimated ? <Check className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
+                {isEstimated ? (
+                  <Check className="size-4" aria-hidden="true" />
+                ) : (
+                  <Plus className="size-4" aria-hidden="true" />
+                )}
               </button>
             ) : null}
 
             <Link
-              href={`/contact?subject=${encodeURIComponent(`${t("bookTest")}: ${name}`)}`}
-              className="btn-primary !min-h-9 flex-1 !rounded-xl !px-3 !text-xs"
+              href={`/contact?subject=${encodeURIComponent(`${t('bookTest')}: ${name}`)}`}
+              className="btn-primary min-h-9! flex-1 rounded-xl! px-3! text-xs!"
             >
-              {t("bookTest")}
+              {t('bookTest')}
             </Link>
           </div>
         )}

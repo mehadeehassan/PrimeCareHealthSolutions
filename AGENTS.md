@@ -40,7 +40,8 @@ Verify order: `npm run lint` → `npx tsc --noEmit` → `npm run build`. All thr
 ## i18n (next-intl)
 
 - Locales `en` / `bn`, `localePrefix: "always"` (`src/i18n/routing.ts`) — every URL is `/en/...` or `/bn/...`.
-- Every new user-facing string needs a key in **both** `messages/en.json` and `messages/bn.json` (currently 899 keys each, in sync). Nothing enforces this — missing keys throw at runtime.
+- Translation catalogs are stored in the Atlas `translations` collection. `src/i18n/request.ts` loads the selected locale from `/api/v1/translations/:locale` using the shared 60-second public cache; do not add local JSON or hardcoded runtime fallbacks.
+- Add user-facing strings through the protected Admin Translation editor at `/admin/translations`; backend validation requires identical keys in English and Bangla and preserves ICU messages.
 - Server components: `getTranslations({ locale, namespace })`; client components: `useTranslations("namespace")`.
 - Backend fields are `LocalizedText` (`{ en, bn }`). Render with `pickLocalized()` from `src/lib/localized.ts` — never index `.en`/`.bn` directly. Date/currency/time helpers with Asia/Dhaka semantics live there too.
 
@@ -49,6 +50,7 @@ Verify order: `npm run lint` → `npx tsc --noEmit` → `npm run build`. All thr
 - `src/app/[locale]/(site)/` — public routes. `src/app/[locale]/admin/` — admin area (**not** a `(admin)` route group, contrary to the README's structure block).
 - Admin CRUD is config-driven: `src/lib/admin-resources.ts` exports `RESOURCES`, a per-resource spec (endpoint, columns, fields, permissions, upload folder) consumed by `src/components/admin/ResourceList.tsx` / `ResourceForm.tsx`. Adding an admin resource = edit that config + add a route page under `admin/<resource>/page.tsx` + messages + a `PERMISSION_GROUPS` entry in `src/lib/permissions.ts`.
 - `src/lib/api.ts` is the only network layer: `publicGet` (no auth, `no-store`), `adminGet`/`adminSend` (bearer token from localStorage key `primecare_admin_token`), `uploadImage`, `ApiError` (status + `details[]`). A 401 dispatches `primecare:unauthorized` for session expiry handling. Path alias `@/*` → `src/*`.
+- `src/app/api/revalidate/route.ts` verifies the Admin bearer token with the backend before expiring the `primecare-public-content` cache tag.
 - shadcn/ui via `components.json` (style `radix-nova`): new primitives go in `src/components/ui/`, theme tokens in `src/app/globals.css`. Tailwind 4 is CSS-first with **no** `tailwind.config.js` — it's loaded through the `@tailwindcss/turbopack` rule in `next.config.ts`; don't add a JS Tailwind config.
 
 ## Gotchas

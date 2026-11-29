@@ -1,8 +1,15 @@
-import { hasLocale } from "next-intl";
-import { getRequestConfig } from "next-intl/server";
-import { notFound } from "next/navigation";
-import * as rootParams from "next/root-params";
-import { routing } from "./routing";
+import { publicData } from '@/lib/api';
+import type { AbstractIntlMessages } from 'next-intl';
+import { hasLocale } from 'next-intl';
+import { getRequestConfig } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import * as rootParams from 'next/root-params';
+import { routing } from './routing';
+
+interface TranslationResponse {
+  locale: string;
+  messages: AbstractIntlMessages;
+}
 
 export default getRequestConfig(async ({ locale }) => {
   if (!locale) {
@@ -19,9 +26,11 @@ export default getRequestConfig(async ({ locale }) => {
   // arbitrary path as a translation module.
   if (!hasLocale(routing.locales, locale)) notFound();
 
+  const catalog = await publicData<TranslationResponse>(`/api/v1/translations/${locale}`);
+
   return {
     locale,
-    timeZone: "Asia/Dhaka",
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    timeZone: 'Asia/Dhaka',
+    messages: catalog.messages,
   };
 });

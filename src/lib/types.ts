@@ -1,4 +1,4 @@
-export type Locale = "en" | "bn";
+export type Locale = 'en' | 'bn';
 
 export interface LocalizedText {
   en: string;
@@ -8,6 +8,13 @@ export interface LocalizedText {
 export interface ImageAsset {
   url: string;
   publicId: string;
+  altText?: LocalizedText;
+  originalFilename?: string;
+  resourceType?: 'image';
+  width?: number | null;
+  height?: number | null;
+  format?: string;
+  bytes?: number | null;
 }
 
 export interface Seo {
@@ -46,9 +53,9 @@ export interface ApiResponse<T> {
   pagination?: Pagination;
 }
 
-export type ContentStatus = "published" | "draft" | "archived";
-export type ActiveStatus = "active" | "inactive";
-export type MessageStatus = "new" | "read" | "resolved" | "archived";
+export type ContentStatus = 'published' | 'draft' | 'archived';
+export type ActiveStatus = 'active' | 'inactive';
+export type MessageStatus = 'new' | 'read' | 'resolved' | 'archived';
 
 export interface DepartmentRef {
   id: string;
@@ -160,6 +167,47 @@ export interface DiagnosticTest {
   updatedAt: string;
 }
 
+export type TestCompleteness = 'complete' | 'incomplete';
+export type TestReviewStatus = 'needs_review' | 'reviewed' | 'not_reviewed';
+export type TestQualityField =
+  | 'price'
+  | 'sampleType'
+  | 'sampleRequirements'
+  | 'reportReadyTime'
+  | 'image';
+export type TestQualityExemptionField = 'sampleRequirements' | 'image';
+
+export interface TestQualityExemption {
+  field: TestQualityExemptionField;
+  reason: string;
+}
+
+export interface TestDataQuality {
+  completeness: TestCompleteness;
+  reviewStatus: TestReviewStatus;
+  missingFields: TestQualityField[];
+  notApplicable: TestQualityExemption[];
+  relationshipIssues: string[];
+  reviewReason: string;
+}
+
+export interface TestQualitySummary {
+  total: number;
+  complete: number;
+  incomplete: number;
+  needsReview: number;
+  reviewed: number;
+  notReviewed: number;
+  missingPrice: number;
+  missingSampleType: number;
+  missingSampleRequirements: number;
+  missingReportReadyTime: number;
+  missingImage: number;
+  invalidRelationships: number;
+  notApplicableSampleRequirements: number;
+  notApplicableImage: number;
+}
+
 export interface Service {
   id: string;
   title: LocalizedText;
@@ -177,12 +225,12 @@ export interface Service {
 }
 
 export type PageType =
-  | "about"
-  | "contact"
-  | "patient-guide"
-  | "privacy-policy"
-  | "terms"
-  | "custom";
+  | 'about'
+  | 'contact'
+  | 'patient-guide'
+  | 'privacy-policy'
+  | 'terms'
+  | 'custom';
 
 export interface Page {
   id: string;
@@ -192,7 +240,7 @@ export interface Page {
   excerpt: LocalizedText;
   content: LocalizedText;
   seo: Seo;
-  status: "published" | "draft";
+  status: 'published' | 'draft';
   displayOrder: number;
   createdAt: string;
   updatedAt: string;
@@ -216,7 +264,7 @@ export interface Faq {
   answer: LocalizedText;
   category: string;
   displayOrder: number;
-  status: "published" | "draft";
+  status: 'published' | 'draft';
   createdAt: string;
   updatedAt: string;
 }
@@ -283,7 +331,13 @@ export interface Homepage {
     secondaryCtaLabel: LocalizedText;
     secondaryCtaLink: string;
   };
-  about: { overview: LocalizedText; mission: LocalizedText; vision: LocalizedText; image: ImageAsset; imageAlt: LocalizedText };
+  about: {
+    overview: LocalizedText;
+    mission: LocalizedText;
+    vision: LocalizedText;
+    image: ImageAsset;
+    imageAlt: LocalizedText;
+  };
   doctorHeroSlides: DoctorHeroSlide[];
   navigation: NavigationItem[];
   seo: Seo;
@@ -319,7 +373,14 @@ export interface Settings {
   logo: ImageAsset;
   favicon: ImageAsset;
   defaultLanguage: Locale;
-  testCatalogDefaultSort?: "recommended" | "name-asc" | "price-asc" | "price-desc" | "popular" | "newest" | "fastest-report";
+  testCatalogDefaultSort?:
+    | 'recommended'
+    | 'name-asc'
+    | 'price-asc'
+    | 'price-desc'
+    | 'popular'
+    | 'newest'
+    | 'fastest-report';
   currency: string;
   mapLink: string;
   updatedBy?: string;
@@ -389,6 +450,8 @@ export interface DashboardCounts {
   doctors: { total: number; published: number };
   departments: number;
   tests: number;
+  testStatuses: { published: number; draft: number; archived: number };
+  testAvailability: { available: number; unavailable: number };
   testCategories: number;
   services: number;
   pages: number;

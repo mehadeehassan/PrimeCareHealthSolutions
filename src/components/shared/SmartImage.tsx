@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { useState, type ImgHTMLAttributes } from "react";
-import { cn } from "cn";
+import { cn } from 'cn';
+import Image from 'next/image';
+import { useState, type ImgHTMLAttributes } from 'react';
 
-const FALLBACK = "/images/placeholder.svg";
+const FALLBACK = '/images/placeholder.svg';
 
-interface SmartImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> {
+interface SmartImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> {
   src?: string | null;
   alt: string;
   className?: string;
@@ -15,7 +15,6 @@ interface SmartImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src
   height?: number;
   sizes?: string;
   fallback?: string;
-  priority?: boolean;
 }
 
 export function SmartImage({
@@ -27,11 +26,10 @@ export function SmartImage({
   height,
   sizes,
   fallback = FALLBACK,
-  priority = false,
   ...rest
 }: SmartImageProps) {
   const [brokenSrc, setBrokenSrc] = useState<string | null>(null);
-  const valid = typeof src === "string" && src.trim().length > 0;
+  const valid = typeof src === 'string' && src.trim().length > 0;
   const finalSrc = !valid || (valid && brokenSrc === src) ? fallback : src;
 
   return (
@@ -42,9 +40,10 @@ export function SmartImage({
       fill={fill}
       width={fill ? undefined : (width ?? 800)}
       height={fill ? undefined : (height ?? 600)}
-      sizes={sizes}
-      priority={priority}
-      unoptimized
+      sizes={
+        sizes ??
+        (fill ? '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw' : `${width ?? 800}px`)
+      }
       onError={() => setBrokenSrc(valid ? src! : fallback)}
       {...rest}
     />

@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { useTranslations } from "next-intl";
-import { Container } from "@/components/shared/Container";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Container } from '@/components/shared/Container';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useTranslations } from 'next-intl';
 
 export default function TestsLoading() {
-  const t = useTranslations("common");
+  const t = useTranslations('common');
   return (
-    <div aria-busy="true" aria-label={t("loading")}>
+    <div aria-busy="true" aria-label={t('loading')}>
       <div className="border-b border-line bg-[#f1f8fb] py-10 sm:py-14">
         <Container>
           <Skeleton className="mb-4 h-4 w-36" />

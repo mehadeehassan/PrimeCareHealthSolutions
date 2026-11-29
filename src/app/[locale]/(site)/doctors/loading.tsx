@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { useTranslations } from "next-intl";
-import { PageShell } from "@/components/public/PageShell";
-import { Skeleton } from "@/components/ui/skeleton";
+import { PageShell } from '@/components/public/PageShell';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useTranslations } from 'next-intl';
 
 export default function DoctorsLoading() {
-  const t = useTranslations("common");
+  const t = useTranslations('common');
   return (
     <PageShell>
-      <div aria-busy="true" aria-label={t("loading")}>
+      <div aria-busy="true" aria-label={t('loading')}>
         <Skeleton className="mb-8 h-48 w-full rounded-2xl" />
         <div className="mb-5 flex items-center justify-between gap-4">
           <Skeleton className="h-7 w-48" />

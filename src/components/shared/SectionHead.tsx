@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { cn } from "cn";
+import { cn } from 'cn';
+import type { ReactNode } from 'react';
 
 /**
  * Shared type block for a section intro. Sections choose their own layout
@@ -10,36 +10,42 @@ export function SectionHead({
   title,
   lede,
   action,
-  align = "start",
-  tone = "light",
-  as: Tag = "h2",
+  align = 'start',
+  tone = 'light',
+  as: Tag = 'h2',
   className,
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
   lede?: ReactNode;
   action?: ReactNode;
-  align?: "start" | "center";
-  tone?: "light" | "dark";
-  as?: "h1" | "h2" | "h3";
+  align?: 'start' | 'center';
+  tone?: 'light' | 'dark';
+  as?: 'h1' | 'h2' | 'h3';
   className?: string;
 }) {
-  const dark = tone === "dark";
+  const dark = tone === 'dark';
   return (
     <div
       className={cn(
-        "section-head",
-        align === "center" && "flex-col items-center text-center",
+        'section-head',
+        align === 'center' && 'flex-col items-center text-center',
         className,
       )}
     >
-      <div className={cn("min-w-0", align === "center" && "flex flex-col items-center")}>
+      <div className={cn('min-w-0', align === 'center' && 'flex flex-col items-center')}>
         {eyebrow ? (
-          <p className={cn("eyebrow mb-3", dark && "!text-teal-bright")}>{eyebrow}</p>
+          <p className={cn('eyebrow mb-3', dark && 'text-teal-bright!')}>{eyebrow}</p>
         ) : null}
-        <Tag className={cn("section-heading max-w-3xl", dark && "!text-white")}>{title}</Tag>
+        <Tag className={cn('section-heading max-w-3xl', dark && 'text-white!')}>{title}</Tag>
         {lede ? (
-          <p className={cn("section-lede mt-4", align === "center" && "mx-auto", dark && "!text-white/70")}>
+          <p
+            className={cn(
+              'section-lede mt-4',
+              align === 'center' && 'mx-auto',
+              dark && 'text-white/70!',
+            )}
+          >
             {lede}
           </p>
         ) : null}

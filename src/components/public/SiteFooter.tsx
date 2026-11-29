@@ -1,18 +1,10 @@
-import { Container } from "@/components/shared/Container";
-import { SmartImage } from "@/components/shared/SmartImage";
-import { Link } from "@/i18n/navigation";
-import { formatTimeOfDay, pickLocalized, telHref, whatsappHref } from "@/lib/localized";
-import type { Department, DiagnosticTest, Homepage, Locale, Settings } from "@/lib/types";
-import {
-  ArrowUpRight,
-  Clock,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-} from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { Container } from '@/components/shared/Container';
+import { SmartImage } from '@/components/shared/SmartImage';
+import { Link } from '@/i18n/navigation';
+import { formatTimeOfDay, pickLocalized, telHref, whatsappHref } from '@/lib/localized';
+import type { Department, DiagnosticTest, Homepage, Locale, Settings } from '@/lib/types';
+import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 
 export function SiteFooter({
   settings,
@@ -25,10 +17,10 @@ export function SiteFooter({
   departments: Department[];
   homepage: Homepage | null;
 }) {
-  const t = useTranslations("footer");
-  const tNav = useTranslations("nav");
-  const tCommon = useTranslations("common");
-  const tContact = useTranslations("contact");
+  const t = useTranslations('footer');
+  const tNav = useTranslations('nav');
+  const tCommon = useTranslations('common');
+  const tContact = useTranslations('contact');
   const locale = useLocale() as Locale;
 
   const address = pickLocalized(settings?.address, locale);
@@ -46,38 +38,36 @@ export function SiteFooter({
           label: pickLocalized(item.label, locale),
         }))
       : [
-          { href: "/", label: tNav("home") },
-          { href: "/doctors", label: tNav("doctors") },
-          { href: "/tests", label: tNav("tests") },
-          { href: "/departments", label: tNav("departments") },
-          { href: "/services", label: tNav("services") },
-          { href: "/contact", label: tNav("contact") },
+          { href: '/', label: tNav('home') },
+          { href: '/doctors', label: tNav('doctors') },
+          { href: '/tests', label: tNav('tests') },
+          { href: '/departments', label: tNav('departments') },
+          { href: '/services', label: tNav('services') },
+          { href: '/contact', label: tNav('contact') },
         ];
 
   const socialItems = [
     settings?.socialLinks?.facebook
-      ? { label: "Facebook", href: settings.socialLinks.facebook }
+      ? { label: 'Facebook', href: settings.socialLinks.facebook }
       : null,
     settings?.socialLinks?.instagram
-      ? { label: "Instagram", href: settings.socialLinks.instagram }
+      ? { label: 'Instagram', href: settings.socialLinks.instagram }
       : null,
     settings?.socialLinks?.youtube
-      ? { label: "YouTube", href: settings.socialLinks.youtube }
+      ? { label: 'YouTube', href: settings.socialLinks.youtube }
       : null,
     settings?.socialLinks?.linkedin
-      ? { label: "LinkedIn", href: settings.socialLinks.linkedin }
+      ? { label: 'LinkedIn', href: settings.socialLinks.linkedin }
       : null,
-    settings?.socialLinks?.x
-      ? { label: "X", href: settings.socialLinks.x }
-      : null,
+    settings?.socialLinks?.x ? { label: 'X', href: settings.socialLinks.x } : null,
   ].filter((item): item is { label: string; href: string } => Boolean(item));
 
-  const bookingHref = homepage?.hero?.ctaLink || "/contact";
-  const bookingLabel = pickLocalized(homepage?.hero?.ctaLabel, locale) || tNav("bookNow");
+  const bookingHref = homepage?.hero?.ctaLink || '/contact';
+  const bookingLabel = pickLocalized(homepage?.hero?.ctaLabel, locale) || tNav('bookNow');
   const logoSrc =
-    settings?.logo?.url && settings.logo.url !== "/images/logo.svg"
+    settings?.logo?.url && settings.logo.url !== '/PNG/1-01.png'
       ? settings.logo.url
-      : "/PNG/1-01.png";
+      : '/PNG/1-01.png';
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-teal-dark text-white">
@@ -87,24 +77,22 @@ export function SiteFooter({
         className="pointer-events-none absolute inset-0 opacity-80"
         style={{
           background:
-            "radial-gradient(70% 55% at 12% 0%, rgb(0 169 154 / .18), transparent 62%), radial-gradient(60% 50% at 92% 100%, rgb(65 138 201 / .18), transparent 65%)",
+            'radial-gradient(70% 55% at 12% 0%, rgb(0 169 154 / .18), transparent 62%), radial-gradient(60% 50% at 92% 100%, rgb(65 138 201 / .18), transparent 65%)',
         }}
       />
 
       <Container className="relative z-10 py-10 sm:py-14">
         {/* Top Quick-Action & Location Strip */}
-        <div className="mb-10 flex flex-col justify-between gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-4 backdrop-blur-sm sm:p-5 lg:flex-row lg:items-center">
+        <div className="mb-10 flex flex-col justify-between gap-4 rounded-2xl border border-white/12 bg-white/4 p-4 backdrop-blur-sm sm:p-5 lg:flex-row lg:items-center">
           <div className="flex min-w-0 items-start gap-3 sm:items-center">
             <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-teal-bright/15 text-teal-bright ring-1 ring-teal-bright/25">
               <MapPin className="size-4.5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-[.14em] text-teal-bright">
-                {settings?.centerName || tCommon("appName")}
+                {settings?.centerName || tCommon('appName')}
               </p>
-              <p className="mt-0.5 text-sm leading-5 text-white/80">
-                {address || t("aboutText")}
-              </p>
+              <p className="mt-0.5 text-sm leading-5 text-white/80">{address || t('aboutText')}</p>
             </div>
           </div>
 
@@ -112,7 +100,7 @@ export function SiteFooter({
             {phoneLink && settings?.phone ? (
               <a
                 href={phoneLink}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-3.5 text-xs font-semibold text-white transition hover:border-teal-bright/45 hover:bg-white/12"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/20 bg-white/6 px-3.5 text-xs font-semibold text-white transition hover:border-teal-bright/45 hover:bg-white/12"
               >
                 <Phone className="size-3.5 text-teal-bright" aria-hidden="true" />
                 <span className="tnum">{settings.phone}</span>
@@ -123,10 +111,10 @@ export function SiteFooter({
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-3.5 text-xs font-semibold text-white transition hover:border-teal-bright/45 hover:bg-white/12"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/20 bg-white/6 px-3.5 text-xs font-semibold text-white transition hover:border-teal-bright/45 hover:bg-white/12"
               >
                 <MessageCircle className="size-3.5 text-teal-bright" aria-hidden="true" />
-                <span>{tContact("whatsapp")}</span>
+                <span>{tContact('whatsapp')}</span>
               </a>
             ) : null}
             <Link
@@ -149,7 +137,7 @@ export function SiteFooter({
             >
               <SmartImage
                 src={logoSrc}
-                alt={settings?.centerName || tCommon("appName")}
+                alt={settings?.centerName || tCommon('appName')}
                 width={450}
                 height={143}
                 className="h-9 w-auto max-w-full object-contain sm:h-10"
@@ -158,13 +146,13 @@ export function SiteFooter({
             </Link>
 
             <p className="max-w-sm text-sm leading-6 text-white/70">
-              {pickLocalized(homepage?.about?.overview, locale) || t("aboutText")}
+              {pickLocalized(homepage?.about?.overview, locale) || t('aboutText')}
             </p>
 
             {socialItems.length > 0 ? (
               <div className="pt-1">
                 <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[.16em] text-white/50">
-                  {t("followUs")}
+                  {t('followUs')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {socialItems.map((social) => (
@@ -173,7 +161,7 @@ export function SiteFooter({
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/80 transition hover:border-teal-bright/45 hover:bg-teal-bright/15 hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/6 px-3 py-1.5 text-xs font-medium text-white/80 transition hover:border-teal-bright/45 hover:bg-teal-bright/15 hover:text-white"
                     >
                       <span>{social.label}</span>
                       <ArrowUpRight className="size-3 opacity-70" aria-hidden="true" />
@@ -188,7 +176,7 @@ export function SiteFooter({
           <div className="space-y-7">
             <div>
               <h2 className="mb-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-teal-bright/90">
-                {t("quickLinks")}
+                {t('quickLinks')}
               </h2>
               <ul className="space-y-2.5 text-sm text-white/75">
                 {navigation.map((item) => (
@@ -206,22 +194,22 @@ export function SiteFooter({
 
             <div>
               <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[.16em] text-teal-bright/90">
-                {t("patientGuide")}
+                {t('patientGuide')}
               </h3>
               <ul className="space-y-2 text-sm text-white/75">
                 <li>
                   <Link href="/pages/patient-guide" className="transition-colors hover:text-white">
-                    {t("patientGuide")}
+                    {t('patientGuide')}
                   </Link>
                 </li>
                 <li>
                   <Link href="/pages/privacy-policy" className="transition-colors hover:text-white">
-                    {t("privacy")}
+                    {t('privacy')}
                   </Link>
                 </li>
                 <li>
                   <Link href="/pages/terms" className="transition-colors hover:text-white">
-                    {t("terms")}
+                    {t('terms')}
                   </Link>
                 </li>
               </ul>
@@ -232,7 +220,7 @@ export function SiteFooter({
           <div className="space-y-7">
             <div>
               <h2 className="mb-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-teal-bright/90">
-                {tNav("tests")}
+                {tNav('tests')}
               </h2>
               <ul className="space-y-2.5 text-sm text-white/75">
                 {tests.slice(0, 5).map((test) => (
@@ -250,7 +238,7 @@ export function SiteFooter({
                     href="/tests"
                     className="inline-flex items-center gap-1 font-semibold text-teal-bright transition-colors hover:text-white"
                   >
-                    <span>{tCommon("viewAll")}</span>
+                    <span>{tCommon('viewAll')}</span>
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 </li>
@@ -259,7 +247,7 @@ export function SiteFooter({
 
             <div>
               <h2 className="mb-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-teal-bright/90">
-                {tNav("departments")}
+                {tNav('departments')}
               </h2>
               <ul className="space-y-2.5 text-sm text-white/75">
                 {departments.slice(0, 4).map((department) => (
@@ -277,7 +265,7 @@ export function SiteFooter({
                     href="/departments"
                     className="inline-flex items-center gap-1 font-semibold text-teal-bright transition-colors hover:text-white"
                   >
-                    <span>{tCommon("viewAll")}</span>
+                    <span>{tCommon('viewAll')}</span>
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 </li>
@@ -286,9 +274,9 @@ export function SiteFooter({
           </div>
 
           {/* Column 4: Contact & Opening Hours Card */}
-          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
+          <div className="rounded-2xl border border-white/12 bg-white/4 p-5">
             <h2 className="mb-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-teal-bright/90">
-              {t("contact")}
+              {t('contact')}
             </h2>
             <ul className="space-y-2.5 text-sm leading-6 text-white/80">
               {address ? (
@@ -322,14 +310,14 @@ export function SiteFooter({
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <h3 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.14em] text-teal-bright/90">
                   <Clock className="size-3.5" aria-hidden="true" />
-                  <span>{t("openingHours")}</span>
+                  <span>{t('openingHours')}</span>
                 </h3>
-                <span className="text-[10px] text-white/50">{t("bangladeshTime")}</span>
+                <span className="text-[10px] text-white/50">{t('bangladeshTime')}</span>
               </div>
 
               <ul className="space-y-1.5 text-xs text-white/75">
                 {(settings?.openingHours ?? []).length === 0 ? (
-                  <li>{tCommon("notAvailable")}</li>
+                  <li>{tCommon('notAvailable')}</li>
                 ) : (
                   settings!.openingHours.map((hour) => (
                     <li
@@ -341,11 +329,11 @@ export function SiteFooter({
                       </span>
                       <span
                         className={`tnum whitespace-nowrap text-right font-medium ${
-                          hour.closed ? "text-white/45" : "text-white/90"
+                          hour.closed ? 'text-white/45' : 'text-white/90'
                         }`}
                       >
                         {hour.closed
-                          ? t("closed")
+                          ? t('closed')
                           : `${formatTimeOfDay(hour.open, locale)}–${formatTimeOfDay(hour.close, locale)}`}
                       </span>
                     </li>
@@ -359,16 +347,22 @@ export function SiteFooter({
         {/* Bottom Copyright & Admin Bar */}
         <div className="mt-10 flex flex-col gap-4 border-t border-white/12 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {settings?.centerName || tCommon("appName")}. {t("rights")}
+            © {new Date().getFullYear()} {settings?.centerName || tCommon('appName')}. {t('rights')}
           </p>
 
           <Link
             href="/admin/login"
-            className="group inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-2 font-medium text-white/80 shadow-sm transition hover:border-teal-bright/40 hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-bright focus-visible:ring-offset-2 focus-visible:ring-offset-teal-dark"
+            className="group inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/6 px-3.5 py-2 font-medium text-white/80 shadow-sm transition hover:border-teal-bright/40 hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-bright focus-visible:ring-offset-2 focus-visible:ring-offset-teal-dark"
           >
-            <ShieldCheck className="size-3.5 text-teal-bright transition-colors group-hover:text-white" aria-hidden="true" />
-            <span>{t("adminLogin")}</span>
-            <ArrowUpRight className="size-3.5 text-white/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" aria-hidden="true" />
+            <ShieldCheck
+              className="size-3.5 text-teal-bright transition-colors group-hover:text-white"
+              aria-hidden="true"
+            />
+            <span>{t('adminLogin')}</span>
+            <ArrowUpRight
+              className="size-3.5 text-white/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </Container>
