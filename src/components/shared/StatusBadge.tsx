@@ -7,6 +7,7 @@ import { cn } from 'cn';
  */
 const STYLES: Record<string, { dot: string; text: string; bg: string }> = {
   published: { dot: 'bg-success', text: 'text-teal-dark', bg: 'bg-success-soft' },
+  approved: { dot: 'bg-success', text: 'text-teal-dark', bg: 'bg-success-soft' },
   active: { dot: 'bg-success', text: 'text-teal-dark', bg: 'bg-success-soft' },
   complete: { dot: 'bg-success', text: 'text-teal-dark', bg: 'bg-success-soft' },
   reviewed: { dot: 'bg-success', text: 'text-teal-dark', bg: 'bg-success-soft' },
@@ -18,8 +19,10 @@ const STYLES: Record<string, { dot: string; text: string; bg: string }> = {
   incomplete: { dot: 'bg-warning', text: 'text-warning', bg: 'bg-warning-soft' },
   needs_review: { dot: 'bg-warning', text: 'text-warning', bg: 'bg-warning-soft' },
   pending: { dot: 'bg-warning', text: 'text-warning', bg: 'bg-warning-soft' },
+  unpublished: { dot: 'bg-ink-mute', text: 'text-ink-mute', bg: 'bg-muted' },
   archived: { dot: 'bg-ink-mute', text: 'text-ink-mute', bg: 'bg-muted' },
   inactive: { dot: 'bg-ink-mute', text: 'text-ink-mute', bg: 'bg-muted' },
+  rejected: { dot: 'bg-danger', text: 'text-danger', bg: 'bg-danger-soft' },
   suspended: { dot: 'bg-danger', text: 'text-danger', bg: 'bg-danger-soft' },
   deleted: { dot: 'bg-danger', text: 'text-danger', bg: 'bg-danger-soft' },
 };

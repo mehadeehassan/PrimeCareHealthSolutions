@@ -3,6 +3,7 @@
 import { useAuth } from '@/components/auth-provider';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { SmartImage } from '@/components/shared/SmartImage';
+import { BRAND_LOGOS } from '@/lib/brand';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -78,12 +79,12 @@ export default function LoginPage() {
         <div className="relative z-10">
           <div className="inline-flex rounded-2xl bg-white px-3.5 py-2.5 shadow-lg shadow-blue-950/15">
             <SmartImage
-              src="/PNG/1-01.png"
+              src={BRAND_LOGOS.compact.src}
               alt={tCommon('appName')}
-              width={450}
-              height={143}
-              className="h-10 w-auto object-contain"
-              fallback="/PNG/1-01.png"
+              width={BRAND_LOGOS.compact.width}
+              height={BRAND_LOGOS.compact.height}
+              className="h-20 w-auto object-contain"
+              fallback={BRAND_LOGOS.compact.src}
             />
           </div>
         </div>
@@ -131,12 +132,12 @@ export default function LoginPage() {
         <div className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10 lg:flex-none lg:py-0">
           <div className="mb-7 flex items-center justify-between lg:hidden">
             <SmartImage
-              src="/PNG/1-01.png"
+              src={BRAND_LOGOS.primary.src}
               alt={tCommon('appName')}
-              width={450}
-              height={143}
+              width={BRAND_LOGOS.primary.width}
+              height={BRAND_LOGOS.primary.height}
               className="h-9 w-auto max-w-[min(58vw,14rem)] object-contain"
-              fallback="/PNG/1-01.png"
+              fallback={BRAND_LOGOS.primary.src}
             />
             <span className="inline-flex size-10 items-center justify-center rounded-2xl border border-line bg-white text-primary shadow-sm">
               <ShieldCheck className="size-5" />

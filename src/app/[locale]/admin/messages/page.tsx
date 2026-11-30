@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useLocale, useTranslations } from "next-intl";
-import { Search, Eye, Check, Archive, Trash2, Mail } from "lucide-react";
+import { Search, Eye, Check, Archive, Trash2, Mail, UserRound, Phone, CalendarDays, MessageSquareText, StickyNote, CheckCheck, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -40,6 +40,7 @@ export default function AdminMessagesPage() {
   const [to, setTo] = useState("");
   const [selected, setSelected] = useState<ContactMessage | null>(null);
   const [notes, setNotes] = useState("");
+  const [savingNotes, setSavingNotes] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<ContactMessage | null>(null);
   const [pendingStatus, setPendingStatus] = useState<Record<string, boolean>>({});
 
@@ -69,9 +70,14 @@ export default function AdminMessagesPage() {
   function openMessage(message: ContactMessage) { setSelected(message); setNotes(message.adminNotes || ""); }
 
   async function saveNotes() {
-    if (!selected) return;
-    const ok = await run(adminSend(`/api/v1/admin/contact-messages/${selected.id}/notes`, "PATCH", { adminNotes: notes }), t("notesSaved"));
-    if (ok) setSelected({ ...selected, adminNotes: notes });
+    if (!selected || savingNotes) return;
+    setSavingNotes(true);
+    try {
+      const ok = await run(adminSend(`/api/v1/admin/contact-messages/${selected.id}/notes`, "PATCH", { adminNotes: notes }), t("notesSaved"));
+      if (ok) setSelected({ ...selected, adminNotes: notes });
+    } finally {
+      setSavingNotes(false);
+    }
   }
 
   async function markStatus(message: ContactMessage, action: "read" | "resolve" | "archive") {
@@ -169,36 +175,72 @@ export default function AdminMessagesPage() {
       <PaginationBar page={pagination.page} totalPages={pagination.totalPages} onPageChange={setPage} />
 
       <Sheet open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
-        <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-lg">
+        <SheetContent side="right" className="w-full data-[side=right]:w-full max-w-none gap-0 overflow-hidden p-0 sm:max-w-xl data-[side=right]:sm:max-w-xl lg:max-w-2xl data-[side=right]:lg:max-w-2xl motion-reduce:transition-none">
           {selected ? (
             <>
-              <SheetHeader>
-                <SheetTitle>{t("messageFrom", { name: selected.name })}</SheetTitle>
-                <SheetDescription>{formatDate(selected.createdAt, locale, true)}</SheetDescription>
+              <SheetHeader className="shrink-0 border-b border-border bg-muted/30 px-5 py-4 pr-14 sm:px-7">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                  <SheetTitle className="min-w-0 flex-1 text-lg font-semibold tracking-tight sm:text-xl">{t("messageFrom", { name: selected.name })}</SheetTitle>
+                  <StatusBadge status={selected.status} label={tAdmin(`status.${selected.status}`)} />
+                </div>
+                <SheetDescription className="mt-1 flex items-center gap-1.5 text-xs">
+                  <CalendarDays className="size-3.5 shrink-0" />
+                  {formatDate(selected.createdAt, locale, true)}
+                </SheetDescription>
               </SheetHeader>
-              <div className="mt-4 space-y-4">
-                <StatusBadge status={selected.status} label={tAdmin(`status.${selected.status}`)} />
-                <div className="rounded-md border border-border p-4 text-sm">
-                  <p className="font-medium">{t("contactDetails")}</p>
-                  <p className="mt-1 text-muted-foreground">{selected.name} · {selected.email}</p>
-                  {selected.phone ? <p className="text-muted-foreground">{t("phone")}: {selected.phone}</p> : null}
-                  <p className="mt-1 text-muted-foreground">{t("subject")}: {selected.subject}</p>
-                </div>
-                <div>
-                  <p className="mb-1 text-sm font-medium">{t("message")}</p>
-                  <p className="whitespace-pre-line rounded-md border border-border p-4 text-sm text-muted-foreground">{selected.message}</p>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="adminNotes">{t("adminNotes")}</Label>
-                  <Textarea id="adminNotes" value={notes} onChange={(e) => setNotes(e.target.value)} rows={4} placeholder={t("notesPlaceholder")} />
-                  {can("contactMessages.update") ? <Button size="sm" onClick={saveNotes}>{t("saveNotes")}</Button> : null}
-                </div>
-                {can("contactMessages.update") ? (
-                  <div className="flex flex-wrap gap-2">
-                    <Button variant="outline" size="sm" onClick={() => markStatus(selected, "read")}>{t("markRead")}</Button>
-                    <Button variant="outline" size="sm" onClick={() => markStatus(selected, "resolve")}>{t("markResolved")}</Button>
-                    <Button variant="outline" size="sm" onClick={() => markStatus(selected, "archive")}>{t("archive")}</Button>
+              <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-7">
+                <section aria-labelledby="message-contact-heading" className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                  <div className="flex items-center gap-2 border-b border-border bg-muted/20 px-4 py-3">
+                    <UserRound className="size-4 text-primary" />
+                    <h2 id="message-contact-heading" className="text-sm font-semibold">{t("contactDetails")}</h2>
                   </div>
+                  <div className="grid gap-x-6 gap-y-4 p-4 sm:grid-cols-2">
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-muted-foreground">{tAdmin("fields.name")}</p>
+                      <p className="mt-1 break-words text-sm font-medium">{selected.name}</p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-muted-foreground">{t("email")}</p>
+                      <a href={`mailto:${selected.email}`} className="mt-1 block break-all text-sm text-primary underline-offset-4 transition-colors hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{selected.email}</a>
+                    </div>
+                    {selected.phone ? <div className="min-w-0">
+                      <p className="text-xs font-medium text-muted-foreground">{t("phone")}</p>
+                      <a href={`tel:${selected.phone.replace(/[^\d+]/g, "")}`} className="mt-1 inline-flex max-w-full items-center gap-1.5 break-all text-sm text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><Phone className="size-3.5 shrink-0 text-muted-foreground" />{selected.phone}</a>
+                    </div> : null}
+                    <div className="min-w-0 sm:col-span-2">
+                      <p className="text-xs font-medium text-muted-foreground">{t("subject")}</p>
+                      <p className="mt-1 break-words rounded-md bg-muted/50 px-3 py-2 text-sm font-medium">{selected.subject}</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section aria-labelledby="message-body-heading" className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <MessageSquareText className="size-4 text-primary" />
+                    <h2 id="message-body-heading" className="text-sm font-semibold">{t("message")}</h2>
+                  </div>
+                  <div className="rounded-xl border border-border bg-background px-4 py-4 shadow-sm sm:px-5">
+                    <p className="whitespace-pre-wrap break-words text-sm leading-7 text-foreground/85">{selected.message}</p>
+                  </div>
+                </section>
+
+                <section className="space-y-2.5 rounded-xl border border-border bg-muted/20 p-4 sm:p-5">
+                  <div className="flex items-center gap-2">
+                    <StickyNote className="size-4 text-primary" />
+                    <Label htmlFor="adminNotes" className="text-sm font-semibold">{t("adminNotes")}</Label>
+                  </div>
+                  <Textarea id="adminNotes" value={notes} onChange={(e) => setNotes(e.target.value)} rows={4} placeholder={t("notesPlaceholder")} className="min-h-28 resize-y bg-background leading-6 focus-visible:ring-2" />
+                  {can("contactMessages.update") ? <div className="flex justify-end"><Button size="sm" onClick={saveNotes} disabled={savingNotes} className="min-w-28 transition-transform active:scale-[0.98] motion-reduce:transition-none">{savingNotes ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null}{t("saveNotes")}</Button></div> : null}
+                </section>
+
+                {can("contactMessages.update") ? (
+                  <section aria-label={tCommon("actions")} className="border-t border-border pt-4">
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="outline" size="sm" disabled={pendingStatus[selected.id]} onClick={() => markStatus(selected, "read")} className="transition-colors motion-reduce:transition-none"><Mail className="size-4" />{t("markRead")}</Button>
+                      <Button size="sm" disabled={pendingStatus[selected.id]} onClick={() => markStatus(selected, "resolve")} className="transition-transform active:scale-[0.98] motion-reduce:transition-none"><CheckCheck className="size-4" />{t("markResolved")}</Button>
+                      <Button variant="ghost" size="sm" disabled={pendingStatus[selected.id]} onClick={() => markStatus(selected, "archive")} className="text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none"><Archive className="size-4" />{t("archive")}</Button>
+                    </div>
+                  </section>
                 ) : null}
               </div>
             </>

@@ -3,6 +3,7 @@
 import { useAuth } from '@/components/auth-provider';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { SmartImage } from '@/components/shared/SmartImage';
+import { BRAND_LOGOS } from '@/lib/brand';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -96,6 +97,7 @@ const NAV_ITEMS: NavItem[] = [
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const t = useTranslations('admin');
+  const tCommon = useTranslations('common');
   const { user, permissions, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
@@ -147,12 +149,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="flex h-16 items-center border-b border-white/10 px-4">
           <div className="rounded-lg bg-white px-2.5 py-1.5">
             <SmartImage
-              src="/PNG/1-01.png"
-              alt={t('nav.adminPanel')}
-              width={450}
-              height={143}
+              src={BRAND_LOGOS.compact.src}
+              alt={tCommon('appName')}
+              width={BRAND_LOGOS.compact.width}
+              height={BRAND_LOGOS.compact.height}
               className="h-8 w-auto max-w-full object-contain"
-              fallback="/PNG/1-01.png"
+              fallback={BRAND_LOGOS.compact.src}
             />
           </div>
         </div>
@@ -185,12 +187,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 <div className="flex h-16 items-center border-b border-white/10 pl-5 pr-12">
                   <div className="rounded-lg bg-white px-2.5 py-1.5">
                     <SmartImage
-                      src="/PNG/1-01.png"
-                      alt={t('nav.adminPanel')}
-                      width={450}
-                      height={143}
+                      src={BRAND_LOGOS.compact.src}
+                      alt={tCommon('appName')}
+                      width={BRAND_LOGOS.compact.width}
+                      height={BRAND_LOGOS.compact.height}
                       className="h-8 w-auto max-w-full object-contain"
-                      fallback="/PNG/1-01.png"
+                      fallback={BRAND_LOGOS.compact.src}
                     />
                   </div>
                 </div>

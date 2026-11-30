@@ -1,72 +1,52 @@
 import { SmartImage } from '@/components/shared/SmartImage';
-import { pickLocalized } from '@/lib/localized';
+import { StarRating } from '@/components/shared/StarRating';
+import { formatDate, pickLocalized } from '@/lib/localized';
 import type { Locale, Testimonial } from '@/lib/types';
-import { Star } from 'lucide-react';
+import { Quote } from 'lucide-react';
+
+function initials(name: string): string {
+  return (
+    name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part.charAt(0))
+      .join('')
+      .toUpperCase() || 'P'
+  );
+}
 
 /**
- * Editorial pull-quote — no card, no border box, no shadow. The quotation
- * itself is the visual; attribution sits under a hairline rule. Stars are
- * rendered only when the record actually carries a rating.
+ * Calm, editorial review card. The quote is the primary content; attribution
+ * and date sit under a hairline rule so the card stays readable without heavy
+ * decoration.
  */
 export function TestimonialCard({
   testimonial,
   locale,
-  featured = false,
 }: {
   testimonial: Testimonial;
   locale: Locale;
-  featured?: boolean;
 }) {
   const message = pickLocalized(testimonial.message, locale);
   const designation = pickLocalized(testimonial.designation, locale);
-  const rating = Number.isFinite(testimonial.rating)
-    ? Math.max(0, Math.min(5, Math.round(testimonial.rating)))
-    : 0;
+  const rating = Math.max(0, Math.min(5, Math.round(Number(testimonial.rating) || 0)));
+  const date = formatDate(testimonial.createdAt, locale);
 
   return (
-    <figure
-      className={`relative flex h-full min-w-0 flex-col ${
-        featured
-          ? 'rounded-card bg-teal-dark p-6 text-white sm:p-7'
-          : 'border-t-2 border-ink/12 pt-5'
-      }`}
-    >
-      <span
-        aria-hidden="true"
-        className={`display-face block text-[3.5rem] leading-[.7] ${
-          featured ? 'text-teal-bright/70' : 'text-teal-mid/45'
-        }`}
-      >
-        &ldquo;
-      </span>
+    <figure className="group flex h-full min-w-0 flex-col rounded-card border border-line bg-white p-5 shadow-[0_1px_2px_rgb(8_47_104/.04)] transition-colors duration-200 hover:border-teal-mid/35 sm:p-6">
+      <div className="flex items-center justify-between gap-3">
+        <StarRating rating={rating} label={`${rating} / 5`} size="md" />
+        <Quote aria-hidden="true" className="size-6 shrink-0 text-teal-mid/30" />
+      </div>
 
-      {rating > 0 ? (
-        <div className="mt-3 flex gap-0.5" aria-label={`${rating}/5`}>
-          {Array.from({ length: rating }).map((_, i) => (
-            <Star
-              key={i}
-              aria-hidden="true"
-              className={`size-3.5 fill-current ${featured ? 'text-[#f0c274]' : 'text-[#b8862f]'}`}
-            />
-          ))}
-        </div>
-      ) : null}
-
-      <blockquote
-        className={`display-face mt-3 flex-1 text-[15px] leading-[1.75] sm:text-base ${
-          featured ? 'text-white/90' : 'text-ink-soft'
-        }`}
-      >
+      <blockquote className="mt-4 flex-1 whitespace-pre-wrap break-words text-[15px] leading-7 text-ink-soft">
         {message}
       </blockquote>
 
-      <figcaption
-        className={`mt-5 flex items-center gap-3 border-t pt-4 ${featured ? 'border-white/15' : 'border-line'}`}
-      >
-        {testimonial.image?.url ? (
-          <span
-            className={`relative size-10 shrink-0 overflow-hidden rounded-full ${featured ? 'bg-white/10' : 'bg-mint'}`}
-          >
+      <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+        <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-mint text-xs font-semibold text-teal-dark">
+          {testimonial.image?.url ? (
             <SmartImage
               src={testimonial.image.url}
               alt=""
@@ -75,21 +55,19 @@ export function TestimonialCard({
               className="object-cover"
               fallback="/images/placeholder.svg"
             />
-          </span>
-        ) : null}
+          ) : (
+            initials(testimonial.name)
+          )}
+        </span>
         <span className="min-w-0">
-          <span
-            className={`block wrap-break-word text-sm font-semibold ${featured ? 'text-white' : 'text-ink'}`}
-          >
+          <span className="block truncate text-sm font-semibold text-ink">
             {testimonial.name}
           </span>
-          {designation ? (
-            <span
-              className={`mt-0.5 block text-xs ${featured ? 'text-white/65' : 'text-ink-mute'}`}
-            >
-              {designation}
-            </span>
-          ) : null}
+          <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-ink-mute">
+            {designation ? <span className="truncate">{designation}</span> : null}
+            {designation ? <span aria-hidden="true">·</span> : null}
+            <time dateTime={testimonial.createdAt}>{date}</time>
+          </span>
         </span>
       </figcaption>
     </figure>

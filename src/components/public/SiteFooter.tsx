@@ -1,6 +1,7 @@
 import { Container } from '@/components/shared/Container';
 import { SmartImage } from '@/components/shared/SmartImage';
 import { Link } from '@/i18n/navigation';
+import { BRAND_LOGOS, siteBrandLogoSource } from '@/lib/brand';
 import { formatTimeOfDay, pickLocalized, telHref, whatsappHref } from '@/lib/localized';
 import type { Department, DiagnosticTest, Homepage, Locale, Settings } from '@/lib/types';
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
@@ -64,10 +65,7 @@ export function SiteFooter({
 
   const bookingHref = homepage?.hero?.ctaLink || '/contact';
   const bookingLabel = pickLocalized(homepage?.hero?.ctaLabel, locale) || tNav('bookNow');
-  const logoSrc =
-    settings?.logo?.url && settings.logo.url !== '/PNG/1-01.png'
-      ? settings.logo.url
-      : '/PNG/1-01.png';
+  const logoSrc = siteBrandLogoSource(settings?.logo);
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-teal-dark text-white">
@@ -138,10 +136,10 @@ export function SiteFooter({
               <SmartImage
                 src={logoSrc}
                 alt={settings?.centerName || tCommon('appName')}
-                width={450}
-                height={143}
+                width={BRAND_LOGOS.primary.width}
+                height={BRAND_LOGOS.primary.height}
                 className="h-9 w-auto max-w-full object-contain sm:h-10"
-                fallback="/PNG/1-01.png"
+                fallback={BRAND_LOGOS.primary.src}
               />
             </Link>
 

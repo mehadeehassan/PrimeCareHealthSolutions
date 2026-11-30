@@ -120,7 +120,7 @@ export default function AdminHomepagePage() {
   const testimonialsQ = useQuery({
     queryKey: ['admin', 'testimonials', 'all'],
     queryFn: () =>
-      adminGet<Testimonial[]>('/api/v1/admin/testimonials?limit=100').then((r) => r.data ?? []),
+      adminGet<Testimonial[]>('/api/v1/admin/testimonials?limit=100&status=approved&isVisible=true').then((r) => r.data ?? []),
   });
   const faqsQ = useQuery({
     queryKey: ['admin', 'faqs', 'all'],

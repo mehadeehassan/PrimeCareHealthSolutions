@@ -119,7 +119,10 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-screen bg-background text-foreground suppressHydrationWarning">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-background text-foreground"
+      >
         <Suspense fallback={<LocaleLoading />}>
           <LocaleContent>{children}</LocaleContent>
         </Suspense>

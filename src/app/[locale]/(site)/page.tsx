@@ -10,6 +10,7 @@ import { QuickTestSearch } from '@/components/public/QuickTestSearch';
 import { ServiceCard } from '@/components/public/ServiceCard';
 import { TestCard } from '@/components/public/TestCard';
 import { TestimonialCard } from '@/components/public/TestimonialCard';
+import { TestimonialSubmission } from '@/components/public/TestimonialSubmission';
 import { Container, Section } from '@/components/shared/Container';
 import { PublicDataNotice } from '@/components/shared/PublicDataNotice';
 import { Reveal } from '@/components/shared/Reveal';
@@ -30,7 +31,7 @@ import type {
   Settings,
   TestCategory,
 } from '@/lib/types';
-import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, Info, Mail, MapPin, MessageCircle, MessageSquareQuote, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
@@ -435,22 +436,41 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         );
 
       case 'testimonials':
-        if (!testimonials.length) return null;
         return (
           <Section key={key} id="testimonials" tone="shell">
             <Container>
-              <SectionHead eyebrow={t('eyebrowTestimonials')} title={t('testimonials')} />
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                {testimonials.map((item, index) => (
-                  <Reveal key={item.id} delay={Math.min(index, 3) * 70} className="h-full">
-                    <TestimonialCard
-                      testimonial={item}
-                      locale={currentLocale}
-                      featured={testimonials.length >= 3 && index === 1}
-                    />
-                  </Reveal>
-                ))}
+              <SectionHead
+                eyebrow={t('eyebrowTestimonials')}
+                title={t('testimonials')}
+              />
+              {testimonials.length ? (
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                  {testimonials.map((item, index) => (
+                    <Reveal key={item.id} delay={Math.min(index, 3) * 70} className="h-full">
+                      <TestimonialCard testimonial={item} locale={currentLocale} />
+                    </Reveal>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong bg-white px-6 py-12 text-center">
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-mint text-teal-mid">
+                    <MessageSquareQuote aria-hidden="true" className="size-5" />
+                  </span>
+                  <h3 className="mt-4 font-heading text-lg font-semibold text-ink">
+                    {t('testimonialsEmptyTitle')}
+                  </h3>
+                  <p className="mt-1 max-w-md text-sm leading-6 text-ink-soft">
+                    {t('testimonialsEmptyDescription')}
+                  </p>
+                </div>
+              )}
+              <div className="mt-8">
+                <TestimonialSubmission />
               </div>
+              <p className="mt-6 flex max-w-4xl items-start gap-2 text-xs leading-5 text-ink-mute">
+                <Info aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-teal-mid" />
+                <span>{t('testimonialDisclaimer')}</span>
+              </p>
             </Container>
           </Section>
         );

@@ -269,6 +269,8 @@ export interface Faq {
   updatedAt: string;
 }
 
+export type TestimonialStatus = 'pending' | 'approved' | 'rejected';
+
 export interface Testimonial {
   id: string;
   name: string;
@@ -277,9 +279,28 @@ export interface Testimonial {
   rating: number;
   image: ImageAsset;
   isVisible: boolean;
+  status?: TestimonialStatus;
+  source?: 'patient' | 'admin';
+  email?: string;
+  publicationConsent?: boolean;
+  consentedAt?: string | null;
+  submittedAt?: string;
+  reviewedAt?: string | null;
+  reviewedBy?: string;
+  rejectionReason?: string;
+  moderationNotes?: string;
+  publishedAt?: string | null;
   displayOrder: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface TestimonialStats {
+  total: number;
+  pending: number;
+  approved: number;
+  published: number;
+  rejected: number;
 }
 
 export interface HealthPackage {

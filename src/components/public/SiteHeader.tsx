@@ -5,6 +5,7 @@ import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { SmartImage } from '@/components/shared/SmartImage';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Link, usePathname } from '@/i18n/navigation';
+import { BRAND_LOGOS, siteBrandLogoSource } from '@/lib/brand';
 import { pickLocalized, telHref } from '@/lib/localized';
 import type { Homepage, Locale, Settings } from '@/lib/types';
 import { CalendarPlus, ChevronRight, Menu, Phone } from 'lucide-react';
@@ -58,10 +59,7 @@ export function SiteHeader({
 
   const bookingHref = homepage?.hero?.ctaLink || '/contact';
   const bookingLabel = pickLocalized(homepage?.hero?.ctaLabel, locale) || t('bookNow');
-  const logoSrc =
-    settings?.logo?.url && settings.logo.url !== '/PNG/1-01.png'
-      ? settings.logo.url
-      : '/PNG/1-01.png';
+  const logoSrc = siteBrandLogoSource(settings?.logo);
 
   return (
     <header
@@ -77,10 +75,10 @@ export function SiteHeader({
           <SmartImage
             src={logoSrc}
             alt={settings?.centerName || tCommon('appName')}
-            width={450}
-            height={143}
+            width={BRAND_LOGOS.primary.width}
+            height={BRAND_LOGOS.primary.height}
             className="h-9 w-auto max-w-41.25 object-contain object-left sm:h-10 sm:max-w-51.25 lg:h-11 lg:max-w-58.75"
-            fallback="/PNG/1-01.png"
+            fallback={BRAND_LOGOS.primary.src}
           />
         </Link>
 
@@ -180,10 +178,10 @@ export function SiteHeader({
                 <SmartImage
                   src={logoSrc}
                   alt={settings?.centerName || tCommon('appName')}
-                  width={450}
-                  height={143}
+                  width={BRAND_LOGOS.primary.width}
+                  height={BRAND_LOGOS.primary.height}
                   className="h-9 w-auto max-w-full object-contain object-left"
-                  fallback="/PNG/1-01.png"
+                  fallback={BRAND_LOGOS.primary.src}
                 />
               </div>
 

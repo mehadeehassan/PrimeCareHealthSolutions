@@ -1,4 +1,5 @@
 import type { ApiResponse } from './types';
+import { cache } from 'react';
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(
   /\/$/,
@@ -7,6 +8,18 @@ export const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:500
 
 const TOKEN_KEY = 'primecare_admin_token';
 const OPTIONAL_PUBLIC_REQUEST_TIMEOUT_MS = 8_000;
+
+// apiRequest uses an AbortController for finite timeouts. Next.js does not
+// memoize fetches that carry a signal, so memoize identical server public GETs
+// at the React render-pass level to avoid duplicate layout/page/metadata hits.
+const memoizedServerPublicGet = cache(async (path: string, timeoutMs?: number) =>
+  apiRequest<unknown>(path, {
+    token: null,
+    credentials: 'omit',
+    next: { revalidate: 60, tags: ['primecare-public-content'] },
+    timeoutMs,
+  }),
+);
 
 export class ApiError extends Error {
   status: number;
@@ -178,12 +191,7 @@ export async function publicGet<T>(
       timeoutMs: options.timeoutMs,
     });
   }
-  return apiRequest<T>(path, {
-    token: null,
-    credentials: 'omit',
-    next: { revalidate: 60, tags: ['primecare-public-content'] },
-    timeoutMs: options.timeoutMs,
-  });
+  return memoizedServerPublicGet(path, options.timeoutMs) as Promise<ApiResponse<T>>;
 }
 
 export async function publicData<T>(
